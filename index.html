@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Duchi — Hotel Spa Campestre, Termales & Glamping en La Calera</title>
+  <meta
+    name="description"
+    content="Un paraíso de bienestar, aguas termales certificadas (40°C, 38°C y 34°C), spa, glamping piramidal, habitaciones y gastronomía gourmet a solo 30 minutos de Bogotá en el Km 9 Vía La Calera."
+  />
+  <!-- Google Fonts: Urbanist (300..800) & Gilda Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR Y MARCA DE AGUA OFICIAL WEBZAP DEMO -->
+  <div class="wz-bar" role="region" aria-label="Barra de demostración WebZap">
+    <div class="wz-bar-brand">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="wzBgTop" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#14141C"/>
+            <stop offset="100%" stop-color="#07070B"/>
+          </linearGradient>
+          <linearGradient id="wzMarkTop" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="55%" stop-color="#C7D2FE"/>
+            <stop offset="100%" stop-color="#818CF8"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="192" height="192" rx="44" fill="url(#wzBgTop)" stroke="rgba(255,255,255,0.18)" stroke-width="5"/>
+        <path d="M48 64 L78 136 L100 84 L122 136 L152 64" fill="none" stroke="url(#wzMarkTop)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="152" cy="136" r="9" fill="#818CF8"/>
+      </svg>
+      <span>WebZap</span>
+    </div>
+    <span class="wz-bar-center">Propuesta Web Demo · Club Duchi</span>
+    <a class="wz-bar-cta clickable" href="https://wa.me/573228537612?text=Hola%20WebZap%2C%20quiero%20activar%20la%20web%20demo%20de%20Club%20Duchi" target="_blank" rel="noopener noreferrer">
+      Activar este sitio
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- Capa sutil de marca de agua diagonal WebZap -->
+  <div class="wz-watermark-layer" aria-hidden="true"></div>
+
+  <!-- 2. CUSTOM CURSOR -->
+  <div id="customCursor" class="custom-cursor" aria-hidden="true"></div>
+
+  <!-- 3. NAVIGATION BAR -->
+  <header id="siteNav" class="site-nav">
+    <div class="nav-left">
+      <a href="#heroSection" id="navHomeLogo" class="nav-logo clickable" title="Volver al inicio - Club Duchi">
+        <img
+          src="https://clubduchi.com/wp-content/uploads/2022/08/Logo-blanco-ClubDuchi-1.png"
+          alt="Club Duchi Termales & Spa"
+          class="nav-logo-img"
+        />
+      </a>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <a href="#ubicacionSection" class="nav-location-badge clickable">
+        <span>La Calera</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <nav class="nav-center" aria-label="Navegación principal">
+      <a href="#planesSection" class="nav-link clickable">Planes</a>
+      <a href="#termalesSection" class="nav-link clickable">Experiencias</a>
+      <a href="#comunidadSection" class="nav-link clickable">Galería</a>
+      <a href="#ubicacionSection" class="nav-link clickable">Contacto</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#empresarialesSection" class="nav-host-link clickable">Empresariales</a>
+
+      <!-- Direct Official TikTok Icon Link -->
+      <a
+        href="https://www.tiktok.com/@clubduchi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-icon-btn clickable"
+        aria-label="TikTok Oficial @clubduchi"
+        title="TikTok Oficial @clubduchi"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+
+      <!-- Direct Official Instagram Icon Link -->
+      <a
+        href="https://www.instagram.com/clubduchi_oficial/?hl=es"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-icon-btn clickable"
+        aria-label="Instagram Oficial @clubduchi_oficial"
+        title="Instagram Oficial @clubduchi_oficial"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- WhatsApp Direct Booking Pill -->
+      <a
+        href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Club%20Duchi%2C%20quiero%20reservar%20un%20plan%20termal%20o%20de%20spa"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-pill-btn clickable"
+        title="Reservar ahora por WhatsApp Directo"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="nav-user-circle">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 4. CINEMATIC THREE-SLIDE HERO -->
+  <section id="heroSection" class="hero" aria-label="Portada Club Duchi">
+    <!-- 4.1 Three Stacked Full-Bleed Slides (Sharpest Full-Frame Real Club Duchi Photos) -->
+    <div id="heroSlides" class="hero-slides">
+      <!-- Slide 1: Vista Aérea Complejo & Pirámide Energética (HD Remasterizado) -->
+      <div class="hero-slide is-active" data-slide-index="0">
+        <div
+          class="slide-photo"
+          style="
+            background-image: url('assets/hero-1-club-duchi.webp');
+            background-position: center 54%;
+          "
+        ></div>
+        <div class="slide-top-tint"></div>
+        <h1 class="slide-title slide-title--one-line">
+          <span class="word-mask"><span class="word-inner">WELCOME</span></span>
+          <span class="word-mask"><span class="word-inner">TO</span></span>
+          <span class="word-mask"><span class="word-inner">CLUB</span></span>
+          <span class="word-mask"><span class="word-inner">DUCHI</span></span>
+        </h1>
+      </div>
+
+      <!-- Slide 2: Glamping Piramidal de Lujo en Reserva Forestal (HD Remasterizado) -->
+      <div class="hero-slide" data-slide-index="1">
+        <div
+          class="slide-photo"
+          style="
+            background-image: url('assets/hero-2-glamping.webp');
+            background-position: center 52%;
+          "
+        ></div>
+        <div class="slide-top-tint"></div>
+        <h2 class="slide-title slide-title--one-line">
+          <span class="word-mask"><span class="word-inner">GLAMPING</span></span>
+          <span class="word-mask"><span class="word-inner">&amp;</span></span>
+          <span class="word-mask"><span class="word-inner">HOTEL</span></span>
+          <span class="word-mask"><span class="word-inner">SPA</span></span>
+        </h2>
+      </div>
+
+      <!-- Slide 3: Piscina Termal Turquesa bajo la Pirámide (HD Remasterizado) -->
+      <div class="hero-slide" data-slide-index="2">
+        <div
+          class="slide-photo"
+          style="
+            background-image: url('assets/hero-3-termales.webp');
+            background-position: center 48%;
+          "
+        ></div>
+        <div class="slide-top-tint"></div>
+        <h2 class="slide-title slide-title--one-line">
+          <span class="word-mask"><span class="word-inner">TERMALES</span></span>
+          <span class="word-mask"><span class="word-inner">LA</span></span>
+          <span class="word-mask"><span class="word-inner">CALERA</span></span>
+        </h2>
+      </div>
+
+      <!-- Soft Misty Wipe Edge Band (Pure GPU Gradient — Zero Runtime Blur Filter) -->
+      <div id="wipeMistBand" class="wipe-mist-band" aria-hidden="true"></div>
+    </div>
+
+    <!-- 4.2 Volumetric Clouds / Thermal Steam (Screen-Blended) -->
+    <div id="cloudLayerTop" class="cloud-layer-top" aria-hidden="true"></div>
+    <div id="cloudBankBottom" class="cloud-bank-bottom" aria-hidden="true">
+      <div class="cloud-layer cloud-layer--back"></div>
+      <div class="cloud-layer cloud-layer--front"></div>
+    </div>
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <!-- 4.3 Right Rail: Thumbnails on Concentric Rings -->
+    <div id="heroRail" class="hero-rail">
+      <div id="railRingOuter" class="rail-ring"></div>
+      <div id="railRingInner" class="rail-ring"></div>
+
+      <!-- Top Thumbnail -> Lit on Slide 3 (index 2): Jacuzzi & Termales -->
+      <button
+        type="button"
+        class="rail-thumb clickable"
+        data-slide="2"
+        aria-label="Ver Piscinas Termales y Jacuzzi en La Calera"
+        style="background-image: url('https://clubduchi.com/wp-content/uploads/2025/05/Banner-jacuzzy-Club-Duchi-1-2.png');"
+      ></button>
+
+      <!-- Middle Thumbnail -> Lit on Slide 2 (index 1): Glamping & Hospedaje -->
+      <button
+        type="button"
+        class="rail-thumb clickable"
+        data-slide="1"
+        aria-label="Ver Glampings & Habitaciones"
+        style="background-image: url('https://clubduchi.com/wp-content/uploads/2025/09/portada-glamping-duchi.png');"
+      ></button>
+
+      <!-- Bottom Thumbnail -> Lit on Slide 1 (index 0): Complejo Club Duchi -->
+      <button
+        type="button"
+        class="rail-thumb is-active clickable"
+        data-slide="0"
+        aria-label="Ver Complejo Club Duchi La Calera"
+        style="background-image: url('https://clubduchi.com/wp-content/uploads/2024/06/club_dhuchi-1.jpg');"
+      ></button>
+
+      <!-- Connector Bar & Caption Block -->
+      <div id="railConnector" class="rail-connector"></div>
+      <div id="railCaption" class="rail-caption">
+        <div class="rail-caption-bar"></div>
+        <div class="rail-caption-content">
+          <span id="railCaptionTag" class="rail-caption-tag">Termales Certificados · Km 9 Vía La Calera</span>
+          <h3 id="railCaptionTitle" class="rail-caption-title">Paraíso Termal</h3>
+          <p id="railCaptionDesc" class="rail-caption-desc">
+            Piscinas termales a 40°C, 38°C y mineromedicinal a 34°C en un complejo de 5.000 m² junto al Río Teusacá, a solo 30 minutos de Bogotá.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. INTERACTIVE SEARCH & RESERVATION BAR -->
+    <div class="search-bar-wrap">
+      <div class="search-bar" role="search" aria-label="Buscador de experiencias y fechas en Club Duchi">
+        <!-- Field 1: Destination / Experience Type (1.35x wider) -->
+        <div id="fieldDest" class="search-field search-field--dest clickable" role="button" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <div class="search-field-text">
+            <span class="search-field-label">La Calera, Km 9</span>
+            <span id="destSubLabel" class="search-field-sub">Elegir experiencia o plan</span>
+          </div>
+        </div>
+
+        <!-- Field 2: Check In (Starts Raised) -->
+        <div id="fieldCheckIn" class="search-field is-active clickable" role="button" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <div class="search-field-text">
+            <span class="search-field-label">Llegada</span>
+            <span id="checkInSub" class="search-field-sub">22 Dic 2026</span>
+          </div>
+        </div>
+
+        <!-- Field 3: Check Out -->
+        <div id="fieldCheckOut" class="search-field clickable" role="button" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <div class="search-field-text">
+            <span class="search-field-label">Salida / Turno</span>
+            <span id="checkOutSub" class="search-field-sub">27 Dic 2026</span>
+          </div>
+        </div>
+
+        <!-- Field 4: Visitors -->
+        <div id="fieldVisitors" class="search-field clickable" role="button" tabindex="0">
+          <svg class="search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <div class="search-field-text">
+            <span class="search-field-label">Visitantes</span>
+            <span id="visitorsSub" class="search-field-sub">2 visitantes</span>
+          </div>
+        </div>
+
+        <!-- Black Send Button with White Paper-Plane Icon -->
+        <button
+          type="button"
+          id="searchSendBtn"
+          class="search-send-btn clickable"
+          aria-label="Explorar planes disponibles"
+          title="Ver planes recomendados"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+
+        <!-- Popover 1: Destination / Plan Type Selector -->
+        <div id="popoverDest" class="search-popover popover-dest">
+          <button type="button" class="dest-option is-selected clickable" data-filter="featured" data-label="8 Planes Destacados">
+            <span>Destacados Club Duchi</span>
+            <span class="dest-meta">8 experiencias</span>
+          </button>
+          <button type="button" class="dest-option clickable" data-filter="promos" data-label="Promos Spa">
+            <span>Promos (Pareja / Nocturno)</span>
+            <span class="dest-meta">Desde $370.000</span>
+          </button>
+          <button type="button" class="dest-option clickable" data-filter="spa" data-label="Planes Spa">
+            <span>Planes Spa Exclusivos</span>
+            <span class="dest-meta">Desde $690.000</span>
+          </button>
+          <button type="button" class="dest-option clickable" data-filter="termales" data-label="Planes Termales 2H">
+            <span>Planes Termales 2H</span>
+            <span class="dest-meta">Desde $105.000</span>
+          </button>
+          <button type="button" class="dest-option clickable" data-filter="hospedaje" data-label="Hospedaje & Escapadas">
+            <span>Hospedaje &amp; Escapadas</span>
+            <span class="dest-meta">Desde $550.000</span>
+          </button>
+          <button type="button" class="dest-option clickable" data-filter="fin-de-ano" data-label="Planes de Fin de Año">
+            <span>Planes de Fin de Año</span>
+            <span class="dest-meta">Desde $100.000</span>
+          </button>
+        </div>
+
+        <!-- Popover 2: Interactive Calendar (Monday-first) -->
+        <div id="popoverCalendar" class="search-popover popover-calendar">
+          <div class="cal-header">
+            <button type="button" id="calPrevBtn" class="cal-nav-btn clickable" aria-label="Mes anterior">‹</button>
+            <span id="calMonthTitle" class="cal-month-title">Diciembre 2026</span>
+            <button type="button" id="calNextBtn" class="cal-nav-btn clickable" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+        </div>
+
+        <!-- Popover 3: Visitors Stepper -->
+        <div id="popoverVisitors" class="search-popover popover-visitors">
+          <div class="visitor-row">
+            <div>
+              <div class="visitor-info-title">Adultos</div>
+              <div class="visitor-info-sub">13 a 70 años</div>
+            </div>
+            <div class="visitor-stepper">
+              <button type="button" class="stepper-btn clickable" data-visitor-action="adults-minus">−</button>
+              <span id="adultsVal" class="stepper-val">2</span>
+              <button type="button" class="stepper-btn clickable" data-visitor-action="adults-plus">+</button>
+            </div>
+          </div>
+          <div class="visitor-row">
+            <div>
+              <div class="visitor-info-title">Niños</div>
+              <div class="visitor-info-sub">4 a 12 años (ingreso &gt;4 años)</div>
+            </div>
+            <div class="visitor-stepper">
+              <button type="button" class="stepper-btn clickable" data-visitor-action="children-minus">−</button>
+              <span id="childrenVal" class="stepper-val">0</span>
+              <button type="button" class="stepper-btn clickable" data-visitor-action="children-plus">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. "RECOMENDED PLACES TO STAY" / PLANES & EXPERIENCIAS RECOMENDADAS -->
+  <section id="planesSection" class="stays-section" aria-label="Planes y Experiencias Recomendadas en Club Duchi">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Catálogo Real Oficial · Precios en COP</span>
+        <h2 class="section-heading">Recomended Places to Stay &amp; Thermal Plans</h2>
+      </div>
+      <div class="section-actions">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab is-active clickable" data-filter-btn="featured">Destacados (8)</button>
+          <button type="button" class="filter-tab clickable" data-filter-btn="promos">Promos</button>
+          <button type="button" class="filter-tab clickable" data-filter-btn="spa">Planes Spa</button>
+          <button type="button" class="filter-tab clickable" data-filter-btn="termales">Termales</button>
+          <button type="button" class="filter-tab clickable" data-filter-btn="hospedaje">Hospedaje</button>
+          <button type="button" class="filter-tab clickable" data-filter-btn="fin-de-ano">Fin de Año</button>
+        </div>
+        <button type="button" id="seeAllPlansBtn" class="see-all-pill clickable">Ver Todos (15 Planes)</button>
+      </div>
+    </div>
+
+    <!-- 2x4 Photo Card Grid (Populated by js/app.js with real Club Duchi plans) -->
+    <div id="staysGrid" class="stays-grid"></div>
+  </section>
+
+  <!-- ========================================================================
+       ADDITIONAL COMPLETE SECTIONS FROM CLUBDUCHI.COM (100% REAL CONTENT)
+       ======================================================================== -->
+
+  <!-- SECTION A: ¿POR QUÉ ELEGIRNOS? & LAS 3 PISCINAS TERMALES CERTIFICADAS -->
+  <section id="termalesSection" class="duchi-section duchi-section--stone">
+    <div class="thermal-split">
+      <div>
+        <span class="section-eyebrow">5.000 m² junto al Río Teusacá · Km 9 Vía La Calera</span>
+        <h2 class="section-heading">Un Paraíso de Bienestar y Termales a solo 30 Minutos de Bogotá</h2>
+        <p class="thermal-lead">
+          Club Duchi es un hotel spa campestre ubicado en el kilómetro 9 de la vía Bogotá–La Calera (saliendo por la Calle 82 o Carrera 7ma). Nuestras aguas termales cuentan con certificación científica y brotan bajo una pirámide energética rodeada de bosque andino.
+        </p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3 class="pillar-title">Aguas Termales con Certificación Científica</h3>
+            <p class="pillar-desc">
+              Aguas alcalinas y naturalmente carbonatadas, ricas en calcio y magnesio, libres de azufre y hierro (sin olor penetrante) bajo una pirámide energética.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3 class="pillar-title">Ubicación Privilegiada en Entorno Natural</h3>
+            <p class="pillar-desc">
+              A solo 20–30 minutos de Bogotá pasando el Río Teusacá junto a apartamentos Green Park. Vía apta para todo tipo de vehículos, incluidos automóviles bajos.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3 class="pillar-title">Experiencias Personalizadas</h3>
+            <p class="pillar-desc">
+              Desde pasadías termales de 2 horas y circuitos de spa para parejas hasta cabalgatas ecológicas, noches de glamping, yoga, inmersión en hielo y eventos.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3 class="pillar-title">Gastronomía Gourmet, Sushi &amp; Río Parrilla</h3>
+            <p class="pillar-desc">
+              Dos restaurantes dentro del complejo con más de 50 platos: restaurante gourmet con barra de sushi y restaurante campestre Río Parrilla a orillas del río.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 3 Thermal Pools & Temperatures -->
+      <div class="pools-showcase">
+        <div class="pools-photo-frame">
+          <img
+            src="https://clubduchi.com/wp-content/uploads/2025/11/termales-duchi-3.webp"
+            alt="Piscinas Termales bajo Pirámide Energética en Club Duchi La Calera"
+            loading="lazy"
+          />
+        </div>
+        <div class="pools-temp-cards">
+          <div class="temp-card">
+            <div class="temp-degree">40°C</div>
+            <div class="temp-name">Piscina Termal Mayor</div>
+            <div class="temp-note">Vasodilatación y relajación muscular profunda</div>
+          </div>
+          <div class="temp-card">
+            <div class="temp-degree">38°C</div>
+            <div class="temp-name">Piscina Termal Media</div>
+            <div class="temp-note">Equilibrio térmico y oxigenación celular</div>
+          </div>
+          <div class="temp-card">
+            <div class="temp-degree">34°C</div>
+            <div class="temp-name">Mineromedicinal</div>
+            <div class="temp-note">Rica en calcio y magnesio sin azufre</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION B: HOSPEDAJE CAMPESTRE & CIRCUITO DE SPA -->
+  <section id="hospedajeSection" class="duchi-section">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Alojamiento &amp; Bienestar en Reserva Forestal</span>
+        <h2 class="section-heading">Hospedaje Campestre, Glamping Piramidal &amp; Circuito de Spa</h2>
+      </div>
+      <a
+        href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Nathalia%2C%20quiero%20consultar%20disponibilidad%20de%20hospedaje%20o%20spa%20en%20Club%20Duchi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-luxury clickable"
+      >
+        <span>Consultar Disponibilidad por WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="feature-trio">
+      <!-- Glampings -->
+      <article class="feature-box">
+        <img
+          class="feature-box-img"
+          src="https://clubduchi.com/wp-content/uploads/2025/09/portada-glamping-duchi.png"
+          alt="Glampings Piramidales en Club Duchi La Calera"
+          loading="lazy"
+        />
+        <div class="feature-box-body">
+          <span class="feature-box-tag">Reserva Forestal · Jueves a Domingos</span>
+          <h3 class="feature-box-title">Glampings Piramidales</h3>
+          <p class="feature-box-desc">
+            Ubicados en la reserva forestal del club con arquitectura piramidal energética y calefacción interna. Incluye circuito termal nocturno (6-9 p.m. o 9 p.m.-12 a.m.) y matutino (8-11 a.m.), masaje de 25 min, cena/almuerzo gourmet, desayuno y acceso a bar-karaoke (baños compartidos en el club).
+          </p>
+          <div class="feature-box-meta">
+            <span>$800.000 / 2 Personas (20 Horas)</span>
+            <span>Check-in 3:30 p.m.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Habitaciones -->
+      <article class="feature-box">
+        <img
+          class="feature-box-img"
+          src="https://clubduchi.com/wp-content/uploads/2025/09/portada-habitacion-Duchi.png"
+          alt="Habitaciones Hotel Termales Club Duchi"
+          loading="lazy"
+        />
+        <div class="feature-box-body">
+          <span class="feature-box-tag">Confort Privado · Hasta 4 Personas</span>
+          <h3 class="feature-box-title">Habitaciones Campestres</h3>
+          <p class="feature-box-desc">
+            Habitaciones privadas equipadas con baño privado, calefacción y televisión para parejas o grupos de hasta 4 personas. Disponibles en modalidad de Hospedaje completo de 20 horas con spa y alimentación, o en Escapada Romántica de 6 horas con masaje de piedras volcánicas ($550.000).
+          </p>
+          <div class="feature-box-meta">
+            <span>$850.000 Hospedaje · $550.000 Escapada</span>
+            <span>Baño Privado</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Circuito Spa -->
+      <article class="feature-box">
+        <img
+          class="feature-box-img"
+          src="https://clubduchi.com/wp-content/uploads/2025/05/Banner-jacuzzy-Club-Duchi-1-2.png"
+          alt="Circuito de Spa y Jacuzzi Romano Club Duchi"
+          loading="lazy"
+        />
+        <div class="feature-box-body">
+          <span class="feature-box-tag">Hidroterapia · Sábados y Domingos</span>
+          <h3 class="feature-box-title">Oasis de Spa &amp; Hidroterapia</h3>
+          <p class="feature-box-desc">
+            Renueva cuerpo y mente con autoexfoliación en sales marinas, piscinas romanas (Jacuzzi), sauna herbal, baño turco de eucalipto, masajes con aceites esenciales, chocolaterapia, piedras volcánicas, alineación física Alfabiotismo y camilla térmica Ceragem.
+          </p>
+          <div class="feature-box-meta">
+            <span>Planes desde $499.000 / Pareja</span>
+            <span>Sáb y Dom 9am-6pm</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION C: EMPRESARIALES, EVENTOS & BONOS DE REGALO -->
+  <section id="empresarialesSection" class="duchi-section duchi-section--dark">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow" style="color: #98cc96;">Salones de Eventos · Team Building · Regalos Corporativos</span>
+        <h2 class="section-heading" style="color: #ffffff;">Planes Empresariales, Eventos &amp; Bonos de Regalo</h2>
+      </div>
+      <a
+        href="https://api.whatsapp.com/send?phone=573185135813&text=Hola%20Daniela%2C%20quiero%20cotizar%20un%20plan%20empresarial%20o%20evento%20en%20Club%20Duchi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-luxury clickable"
+      >
+        <span>Cotizar con Daniela Casas (+57 318 5135813)</span>
+      </a>
+    </div>
+
+    <div class="corp-grid">
+      <!-- Plan Empresarial 1 -->
+      <div class="corp-card">
+        <div>
+          <span class="stay-card-cat">Lunes a Viernes · 24 a 30 Personas</span>
+          <h3 class="footer-title" style="margin-top: 6px; margin-bottom: 4px;">Pasadía Termal, Alimentación &amp; Salón</h3>
+          <div class="corp-price">$165.000 <span>/ persona · 6 horas</span></div>
+          <ul class="corp-list">
+            <li>2 horas de piscina termal privada para el grupo</li>
+            <li>4 horas de salón a elección: Auditorio, Taller, Karaoke o Salón Sahara (Yoga y meditación)</li>
+            <li>Almuerzo o cena gourmet (1 proteína + 2 acompañamientos)</li>
+            <li>Zonas verdes e inmersión opcional en hielo</li>
+          </ul>
+        </div>
+        <a
+          href="https://api.whatsapp.com/send?phone=573185135813&text=Hola%20Daniela%2C%20me%20interesa%20el%20Pasad%C3%ADa%20Empresarial%20de%20%24165.000%20por%20persona"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-luxury clickable"
+        >
+          Reservar Plan Corporativo
+        </a>
+      </div>
+
+      <!-- Plan Empresarial 2 & 3 -->
+      <div class="corp-card">
+        <div>
+          <span class="stay-card-cat">Grupos de 24 hasta 120 Personas</span>
+          <h3 class="footer-title" style="margin-top: 6px; margin-bottom: 4px;">Pasadía Bienestar &amp; Todo Incluido</h3>
+          <div class="corp-price">$285.000 – $290.000 <span>/ persona · 8 horas</span></div>
+          <ul class="corp-list">
+            <li>Circuito completo: Piscina termal, baño turco, sauna herbal y jacuzzi</li>
+            <li>Plan Todo Incluido ($285k para 100–120 personas) suma masaje relajante de 25 min con aceites esenciales</li>
+            <li>Salón privado para conferencias, talleres o celebración</li>
+            <li>Gastronomía gourmet preparada en nuestros 2 restaurantes</li>
+          </ul>
+        </div>
+        <a
+          href="https://api.whatsapp.com/send?phone=573185135813&text=Hola%20Daniela%2C%20quiero%20cotizar%20el%20Pasad%C3%ADa%20Empresarial%20Bienestar%20Termal%20Todo%20Incluido"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-luxury clickable"
+        >
+          Solicitar Propuesta a Medida
+        </a>
+      </div>
+
+      <!-- Bonos de Regalo & Celebraciones -->
+      <div class="corp-card">
+        <div>
+          <span class="stay-card-cat">Cumpleaños · Aniversarios · Día de la Madre/Padre</span>
+          <h3 class="footer-title" style="margin-top: 6px; margin-bottom: 4px;">Bonos de Regalo &amp; Eventos Especiales</h3>
+          <div class="corp-price">Monto Flexible <span>/ Personalizable</span></div>
+          <ul class="corp-list">
+            <li>Bonos de regalo físicos o digitales por el valor o plan que elijas</li>
+            <li>Eventos exclusivos: Sunset Termal &amp; Live Music ($110.000/pareja los viernes)</li>
+            <li>Wildness Night + Stay Experience con DJ Set ($800.000/pareja)</li>
+            <li>Cena y Fiesta de Fin de Año con música en vivo y brindis</li>
+          </ul>
+        </div>
+        <a
+          href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Club%20Duchi%2C%20quiero%20comprar%20un%20Bono%20de%20Regalo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-luxury clickable"
+        >
+          Adquirir Bono de Regalo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION D: COMUNIDAD SOCIAL (TIKTOK & INSTAGRAM) + GALERÍA OFICIAL DE 14 FOTOS -->
+  <section id="comunidadSection" class="duchi-section">
+    <!-- High-Conversion Social Hub Banner -->
+    <div class="social-banner">
+      <div class="social-banner-text">
+        <span class="section-eyebrow" style="color: #a8cfa6;">Comunidad Digital Oficial · Videos Reales &amp; Promos</span>
+        <h2 class="social-banner-title">Vive la Experiencia Club Duchi en TikTok e Instagram</h2>
+        <p class="social-banner-sub">
+          Descubre recorridos en video por nuestras piscinas termales humeantes, noches de glamping piramidal, música en vivo junto al Río Teusacá y promociones semanales en nuestras cuentas oficiales verificadas.
+        </p>
+      </div>
+      <div class="social-cta-group">
+        <a
+          href="https://www.tiktok.com/@clubduchi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn social-btn--tiktok clickable"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>Seguir en TikTok @clubduchi</span>
+        </a>
+        <a
+          href="https://www.instagram.com/clubduchi_oficial/?hl=es"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn social-btn--instagram clickable"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram @clubduchi_oficial</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 14 Real Photos Gallery -->
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Fotografía Real de Nuestras Instalaciones</span>
+        <h2 class="section-heading">Nuestra Galería Oficial en La Calera</h2>
+      </div>
+      <a
+        href="https://www.instagram.com/clubduchi_oficial/?hl=es"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="see-all-pill clickable"
+      >
+        Ver más en Instagram →
+      </a>
+    </div>
+    <div id="duchiGalleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <!-- SECTION E: TESTIMONIOS REALES DE GOOGLE (1.665 RESEÑAS) & PREGUNTAS FRECUENTES REALES -->
+  <section class="duchi-section duchi-section--stone">
+    <div class="reviews-faq-grid">
+      <!-- Real Google Reviews Summary + Rental & Policy Guide -->
+      <div>
+        <span class="section-eyebrow">Reseñas Verificadas en Google Maps</span>
+        <h2 class="section-heading" style="margin-bottom: 22px;">Confianza Respaldada por Más de 1.665 Visitantes</h2>
+
+        <div class="google-review-card">
+          <div class="google-score-row">
+            <img
+              src="https://clubduchi.com/wp-content/uploads/2026/08/ChIJmUHYe0-QP44Rm6dGqPYx3ME.jpg"
+              alt="Club Dhuchi Termales en Google Reviews"
+              style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;"
+            />
+            <div>
+              <div style="font-weight: 700; font-size: 16px;">Club Dhuchi Termales</div>
+              <div style="display: flex; align-items: center; gap: 8px; margin: 4px 0;">
+                <span class="google-score-num" style="font-size: 28px;">4.3</span>
+                <span class="stars-row">★★★★★</span>
+              </div>
+              <div style="font-size: 12.5px; color: var(--light-muted);">Basado en 1.665 reseñas reales en Google</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 10px;">
+            Tarifas Oficiales de Alquiler y Venta en Recepción:
+          </h3>
+          <ul style="list-style: none; font-size: 13.5px; line-height: 1.75; color: var(--muted); margin-bottom: 16px;">
+            <li>• <strong>Alquiler de Toalla:</strong> $10.000 COP</li>
+            <li>• <strong>Alquiler de Bata de Spa:</strong> $15.000 COP</li>
+            <li>• <strong>Compra de Gorro de Baño (Obligatorio):</strong> $2.500 COP</li>
+            <li>• <strong>Compra de Sandalias Antideslizantes:</strong> $20.000 COP</li>
+          </ul>
+
+          <div style="background: #f4f3ef; padding: 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted);">
+            <strong>Normas de Ingreso y Bienestar:</strong> Presentar documento de identidad físico en recepción. Ingreso permitido para niños mayores de 4 años y adultos menores de 70 años. Por topografía de montaña con escaleras, el complejo no es accesible para movilidad reducida. Prohibido el ingreso de alimentos o bebidas externas. Contamos con dos salones, uno de ellos <strong>Pet Friendly</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Real 5 FAQ Items from clubduchi.com -->
+      <div>
+        <span class="section-eyebrow">Todo lo que necesitas saber antes de tu visita</span>
+        <h2 class="section-heading" style="margin-bottom: 22px;">Preguntas Frecuentes</h2>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question clickable">
+              <span>1. ¿Con cuánta anticipación debo realizar mi reserva?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Recomendamos reservar con al menos <strong>48 horas de anticipación</strong> para garantizar disponibilidad en el circuito de spa, masajes, habitaciones o glampings piramidales, especialmente para fines de semana y festivos.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question clickable">
+              <span>2. ¿Qué debo llevar para mi experiencia en los termales y spa?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Debes traer vestido de baño (preferiblemente de dos piezas para facilitar los masajes), gorro de baño, toalla, bata y sandalias antideslizantes. Si prefieres no traerlos, en recepción puedes alquilar toalla ($10.000) y bata ($15.000), o comprar gorro ($2.500) y sandalias ($20.000).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question clickable">
+              <span>3. ¿Cuáles son los horarios de atención de Club Duchi?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <strong>Jueves:</strong> 10:00 a. m. / 11:00 a. m. – 11:30 p. m. / 12:00 a. m.<br />
+              <strong>Viernes a Domingo:</strong> 8:00 a. m. – 11:30 p. m. / 12:00 a. m.<br />
+              <strong>Lunes:</strong> 8:00 a. m. – 2:00 p. m.<br />
+              <em>Hospedaje, termales y masajes operan de jueves a lunes; el circuito completo de spa y zonas húmedas opera sábados y domingos.</em>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question clickable">
+              <span>4. ¿Cuál es la política de reprogramación o cancelación?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Las solicitudes de cambio de fecha deben realizarse con mínimo <strong>48 horas de anticipación</strong>. Dentro de las 48 horas previas al servicio no se realizan devoluciones de dinero, pero la reserva es 100% endosable/transferible a otra persona.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question clickable">
+              <span>5. ¿Los planes incluyen alimentación?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Los planes de Hospedaje (Glamping y Habitación), Escapada en Habitación, Pasadías Empresariales y los planes de Termales + Almuerzo / Parrillada / Snack incluyen alimentación según el detalle de cada plan (las bebidas no están incluidas salvo que el plan lo especifique). En planes como Spa Pareja puedes adicionar platos a la carta en nuestros dos restaurantes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION F: UBICACIÓN, CONTACTO & FOOTER OFICIAL -->
+  <footer id="ubicacionSection" class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <img
+          src="https://clubduchi.com/wp-content/uploads/2022/08/Logo-blanco-ClubDuchi-1.png"
+          alt="Logo Club Duchi"
+          style="height: 46px; margin-bottom: 16px;"
+        />
+        <p style="font-size: 13.5px; line-height: 1.65; margin-bottom: 18px;">
+          “Un paraíso de bienestar y relajación a sólo 20–30 minutos de Bogotá”.<br />
+          Operado por <strong>Grupo Empresarial Dhuchi S. A. S</strong>.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a
+            href="https://www.tiktok.com/@clubduchi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-social-link clickable"
+          >
+            TikTok @clubduchi
+          </a>
+          <a
+            href="https://www.instagram.com/clubduchi_oficial/?hl=es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-social-link clickable"
+          >
+            Instagram @clubduchi_oficial
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Ubicación &amp; Cómo Llegar</h3>
+        <ul class="footer-list">
+          <li><strong>Dirección:</strong> Kilómetro 9 Vía Bogotá – La Calera.</li>
+          <li>
+            <strong>Indicaciones:</strong> Al pasar el Río Teusacá, gira a la izquierda y verás los apartamentos Green Park. Club Duchi está ubicado justo al lado de estos apartamentos.
+          </li>
+          <li>
+            <a
+              href="https://www.google.com/maps?q=4.6776651,-73.9940929"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="clickable"
+              style="color: #e5c185; text-decoration: underline;"
+            >
+              Abrir ubicación exacta en Google Maps →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Líneas de Atención &amp; Reservas</h3>
+        <ul class="footer-list">
+          <li>
+            <a href="https://api.whatsapp.com/send?phone=573152407088" target="_blank" rel="noopener noreferrer" class="clickable">
+              <strong>WhatsApp Reservas (Nathalia Niño):</strong> +57 315 2407088
+            </a>
+          </li>
+          <li>
+            <a href="https://api.whatsapp.com/send?phone=573185135813" target="_blank" rel="noopener noreferrer" class="clickable">
+              <strong>WhatsApp Eventos (Daniela Casas):</strong> +57 318 5135813
+            </a>
+          </li>
+          <li><a href="tel:+573007183591" class="clickable"><strong>Teléfono:</strong> 300 7183591</a></li>
+          <li><a href="tel:+573183306105" class="clickable"><strong>Consultas Generales:</strong> 318 3306105</a></li>
+          <li><a href="mailto:clubduchi@gmail.com" class="clickable">clubduchi@gmail.com</a></li>
+          <li><a href="mailto:alianzasclubdhuchi@gmail.com" class="clickable">alianzasclubdhuchi@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Horarios Oficiales</h3>
+        <ul class="footer-list">
+          <li><strong>Jueves:</strong> 11:00 a. m. – 11:30 p. m.</li>
+          <li><strong>Viernes a Domingo:</strong> 8:00 a. m. – 11:30 p. m.</li>
+          <li><strong>Lunes:</strong> 8:00 a. m. – 2:00 p. m.</li>
+          <li style="margin-top: 8px; font-size: 12px; opacity: 0.75;">
+            Atención telefónica y reservas digitales todos los días de 8:00 a. m. a 10:00 p. m.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Club Duchi · Grupo Empresarial Dhuchi S. A. S. Todos los derechos reservados.</span>
+      <span>Rediseño Luxury &amp; Conversión por <strong>Webzap</strong></span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       7. CARD → FULL-SCREEN DETAIL PAGE (SHARED-ELEMENT FLIGHT OVERLAY)
+       ======================================================================== -->
+  <div id="detailOverlay" class="detail-overlay" aria-hidden="true">
+    <div class="detail-top-band"></div>
+    <div class="detail-container">
+      <!-- Breadcrumb -->
+      <div class="detail-breadcrumb">
+        <button type="button" id="detailHomeCrumb" class="clickable">Home</button>
+        <span>›</span>
+        <span>Planes Club Duchi</span>
+        <span>›</span>
+        <span id="detailCrumbCat">Planes Spa</span>
+        <span>›</span>
+        <span id="detailCrumbName" class="crumb-muted">Spa Pareja, Km 9 La Calera</span>
+        <button
+          type="button"
+          id="detailCloseBtn"
+          class="see-all-pill clickable"
+          style="margin-left: auto; padding: 5px 14px;"
+        >
+          ✕ Volver al Catálogo
+        </button>
+      </div>
+
+      <!-- Two Columns (1.18fr and 1fr) -->
+      <div class="detail-columns">
+        <!-- Left Column: Main Photo (512:445) + 3 Square Interior Thumbnails -->
+        <div>
+          <div id="detailMainPhotoWrap" class="detail-main-photo-wrap">
+            <img
+              id="detailMainPhoto"
+              class="detail-main-photo"
+              src="https://clubduchi.com/wp-content/uploads/2025/06/portada-servicio-spa-Club-Duchi-.webp"
+              alt="Vista principal del plan"
+            />
+            <button type="button" class="stay-heart-btn is-liked clickable" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+          <div id="detailThumbsRow" class="detail-thumbs-row"></div>
+        </div>
+
+        <!-- Right Column: Staggered Info, Booking Card, Reviews & Amenities -->
+        <div>
+          <h2 id="detailTitle" class="detail-title detail-stagger">Spa Pareja (x 2 Personas)</h2>
+
+          <div class="detail-host-row detail-stagger">
+            <span>Hosted by</span>
+            <img
+              class="detail-host-avatar"
+              src="https://clubduchi.com/wp-content/uploads/2026/08/ChIJmUHYe0-QP44Rm6dGqPYx3ME.jpg"
+              alt="Club Duchi"
+            />
+            <strong>Club Duchi Termales &amp; Spa · Km 9 Vía La Calera</strong>
+          </div>
+
+          <h3 id="detailAboutHeading" class="detail-about-heading detail-stagger">Sobre Spa Pareja</h3>
+          <p id="detailDescription" class="detail-description detail-stagger"></p>
+
+          <ul id="detailInclusions" class="detail-inclusions detail-stagger"></ul>
+
+          <!-- Booking Card -->
+          <div class="detail-booking-card detail-stagger">
+            <div class="booking-price-row">
+              <div id="detailPrice" class="booking-price">$499.000 <span>/ 2 personas</span></div>
+              <span id="detailScheduleTag" class="booking-schedule-tag">Sábados y Domingos</span>
+            </div>
+
+            <div class="booking-dates-box">
+              <div class="booking-date-col">
+                <span>Check In / Visita</span>
+                <strong id="detailCheckInText">22 Dic 2026</strong>
+              </div>
+              <div class="booking-date-col">
+                <span>Check Out / Turno</span>
+                <strong id="detailCheckOutText">27 Dic 2026</strong>
+              </div>
+            </div>
+
+            <div class="booking-guests-row">
+              <span>Visitantes</span>
+              <div class="visitor-stepper">
+                <button type="button" id="detailGuestMinus" class="stepper-btn clickable">−</button>
+                <span id="detailGuestsVal" class="stepper-val">2</span>
+                <button type="button" id="detailGuestPlus" class="stepper-btn clickable">+</button>
+              </div>
+            </div>
+
+            <div class="booking-cta-row">
+              <button type="button" id="detailBookNowBtn" class="book-now-pill clickable">
+                Book Now · Pre-reservar
+              </button>
+              <a
+                id="detailWhatsAppBtn"
+                href="https://api.whatsapp.com/send?phone=573152407088"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="book-wa-pill clickable"
+              >
+                <span>Confirmar por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Rating Row between Hairlines -->
+          <div class="detail-rating-row detail-stagger">
+            <div class="detail-rating-left">
+              <span>4.8</span>
+              <span style="color: var(--light-muted); font-weight: 500;">(1.665 reseñas Google)</span>
+              <span style="color: var(--heart-red);">★★★★★</span>
+            </div>
+            <div class="detail-avatars">
+              <span class="detail-avatar-circle">NN</span>
+              <span class="detail-avatar-circle" style="background: #2f4d2e;">DC</span>
+              <span class="detail-avatar-circle" style="background: #b88444;">CD</span>
+            </div>
+            <a
+              href="https://www.instagram.com/clubduchi_oficial/?hl=es"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rate-now-pill clickable"
+            >
+              Ver Reseñas
+            </a>
+          </div>
+
+          <!-- Amenities 3x2 Grid -->
+          <div class="detail-stagger">
+            <h4 class="detail-amenities-title">Incluye &amp; Servicios del Complejo</h4>
+            <div class="amenities-grid">
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <span>Termales 40°/38°/34°</span>
+              </div>
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                </svg>
+                <span>2 Restaurantes &amp; Bar</span>
+              </div>
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                </svg>
+                <span>Sauna &amp; Turco Herbal</span>
+              </div>
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Certificación Científica</span>
+              </div>
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                  <polyline points="17 2 12 7 7 2"></polyline>
+                </svg>
+                <span>Salón Karaoke &amp; Juegos</span>
+              </div>
+              <div class="amenity-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                <span>Glamping &amp; Hotel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Similar Places to Stay (4 Cards) -->
+      <div class="similar-section">
+        <h3 class="section-heading" style="margin-bottom: 22px;">Similar Places to Stay &amp; Thermal Plans</h3>
+        <div id="similarStaysGrid" class="stays-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP CONCIERGE (Direct Advisors Nathalia Niño & Daniela Casas) -->
+  <div class="wa-floating-wrap">
+    <div id="waConciergeCard" class="wa-concierge-card">
+      <div class="wa-concierge-head">
+        <h4>Reservas Directas Club Duchi</h4>
+        <p>Nuestras asesoras suelen responder en menos de 5 minutos.</p>
+      </div>
+      <div class="wa-concierge-body">
+        <a
+          href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Nathalia%2C%20quiero%20reservar%20un%20plan%20en%20Club%20Duchi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-advisor-link clickable"
+        >
+          <div>
+            <div class="wa-advisor-name">Nathalia Niño</div>
+            <div class="wa-advisor-role">Información, Planes Spa &amp; Hospedaje</div>
+          </div>
+          <span style="color: #1f6b3b; font-weight: 800;">Chat →</span>
+        </a>
+        <a
+          href="https://api.whatsapp.com/send?phone=573185135813&text=Hola%20Daniela%2C%20quiero%20cotizar%20un%20evento%20o%20plan%20empresarial%20en%20Club%20Duchi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-advisor-link clickable"
+        >
+          <div>
+            <div class="wa-advisor-name">Daniela Casas</div>
+            <div class="wa-advisor-role">Eventos, Grupos &amp; Empresariales</div>
+          </div>
+          <span style="color: #1f6b3b; font-weight: 800;">Chat →</span>
+        </a>
+      </div>
+    </div>
+
+    <button type="button" id="waFloatToggle" class="wa-float-btn clickable" aria-label="Abrir chat de reservas WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+      <span>Reservar por WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Distintivo flotante oficial WebZap Demo -->
+  <a
+    class="wz-badge-float clickable"
+    href="https://wa.me/573228537612?text=Hola%20WebZap%2C%20vi%20la%20demo%20de%20Club%20Duchi."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Propuesta diseñada por WebZap"
+  >
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect x="4" y="4" width="192" height="192" rx="44" fill="#12121A" stroke="rgba(255,255,255,0.2)" stroke-width="6"/>
+      <path d="M48 64 L78 136 L100 84 L122 136 L152 64" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="152" cy="136" r="10" fill="#818CF8"/>
+    </svg>
+    <span>Demo · WebZap</span>
+  </a>
+
+  <!-- Main Interactive Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
