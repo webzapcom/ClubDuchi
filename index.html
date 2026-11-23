@@ -112,13 +112,28 @@
         </svg>
       </a>
 
-      <!-- WhatsApp Direct Booking Pill -->
-      <a
-        href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Club%20Duchi%2C%20quiero%20reservar%20un%20plan%20termal%20o%20de%20spa"
-        target="_blank"
-        rel="noopener noreferrer"
+      <!-- Carrito de Compras -->
+      <button
+        type="button"
+        id="openCartBtn"
+        class="nav-icon-btn nav-cart-btn clickable"
+        aria-label="Abrir carrito de reservas"
+        title="Carrito de reservas"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="navCartCount" class="nav-badge-count">0</span>
+      </button>
+
+      <!-- Acceso / Registro de Clientes Recurrentes -->
+      <button
+        type="button"
+        id="openAccountBtn"
         class="nav-pill-btn clickable"
-        title="Reservar ahora por WhatsApp Directo"
+        title="Mi Cuenta · Clientes Recurrentes"
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -130,7 +145,7 @@
             <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
           </svg>
         </span>
-      </a>
+      </button>
     </div>
   </header>
 
@@ -149,8 +164,8 @@
         ></div>
         <div class="slide-top-tint"></div>
         <h1 class="slide-title slide-title--one-line">
-          <span class="word-mask"><span class="word-inner">WELCOME</span></span>
-          <span class="word-mask"><span class="word-inner">TO</span></span>
+          <span class="word-mask"><span class="word-inner">BIENVENIDO</span></span>
+          <span class="word-mask"><span class="word-inner">A</span></span>
           <span class="word-mask"><span class="word-inner">CLUB</span></span>
           <span class="word-mask"><span class="word-inner">DUCHI</span></span>
         </h1>
@@ -390,12 +405,12 @@
     </div>
   </section>
 
-  <!-- 6. "RECOMENDED PLACES TO STAY" / PLANES & EXPERIENCIAS RECOMENDADAS -->
+  <!-- 6. PLANES TERMALES, SPA Y HOSPEDAJE -->
   <section id="planesSection" class="stays-section" aria-label="Planes y Experiencias Recomendadas en Club Duchi">
     <div class="section-header">
       <div>
         <span class="section-eyebrow">Catálogo Real Oficial · Precios en COP</span>
-        <h2 class="section-heading">Recomended Places to Stay &amp; Thermal Plans</h2>
+        <h2 class="section-heading">Planes Termales, Spa y Hospedaje</h2>
       </div>
       <div class="section-actions">
         <div class="filter-tabs" role="tablist">
@@ -410,8 +425,47 @@
       </div>
     </div>
 
+    <!-- Buscador avanzado, filtro por precio, favoritos y comparador -->
+    <div class="catalog-toolbar" role="region" aria-label="Herramientas de búsqueda y comparación de planes">
+      <div class="catalog-search-group">
+        <input
+          type="search"
+          id="catalogSearchInput"
+          class="catalog-input"
+          placeholder="Buscar plan o incluido (ej. glamping, masaje, parrillada, fin de año)..."
+          aria-label="Buscar planes"
+        />
+        <select id="catalogPriceFilter" class="catalog-select clickable" aria-label="Filtrar por rango de precio">
+          <option value="all">Todos los precios</option>
+          <option value="low">Hasta $260.000</option>
+          <option value="mid">$260.000 – $700.000</option>
+          <option value="high">Más de $700.000</option>
+        </select>
+      </div>
+      <div class="catalog-utility-btns">
+        <button type="button" id="catalogFavBtn" class="utility-pill clickable">
+          <span>♥ Mis Favoritos (<span id="favCountLabel">2</span>)</span>
+        </button>
+        <button type="button" id="openCompareBtn" class="utility-pill clickable">
+          <span>⇄ Comparar (<span id="compareCountLabel">0</span>/3)</span>
+        </button>
+      </div>
+    </div>
+
     <!-- 2x4 Photo Card Grid (Populated by js/app.js with real Club Duchi plans) -->
     <div id="staysGrid" class="stays-grid"></div>
+
+    <!-- Aclaración Demo WebZap sobre el procedimiento de reservas -->
+    <div class="booking-demo-notice" role="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>
+        <strong>Aclaración Demo WebZap sobre Reservas:</strong> El procedimiento definitivo de reservas, control de cupos y pasarela de pagos (WhatsApp asistido con asesoras, calendario directo o integración con Bold Pagos) se dialoga y configura a la medida junto con el equipo de <strong>Club Duchi</strong> antes de salir a producción.
+      </span>
+    </div>
   </section>
 
   <!-- ========================================================================
@@ -524,7 +578,7 @@
           </p>
           <div class="feature-box-meta">
             <span>$800.000 / 2 Personas (20 Horas)</span>
-            <span>Check-in 3:30 p.m.</span>
+            <span>Ingreso 3:30 p. m.</span>
           </div>
         </div>
       </article>
@@ -577,7 +631,7 @@
   <section id="empresarialesSection" class="duchi-section duchi-section--dark">
     <div class="section-header">
       <div>
-        <span class="section-eyebrow" style="color: #98cc96;">Salones de Eventos · Team Building · Regalos Corporativos</span>
+        <span class="section-eyebrow" style="color: #98cc96;">Salones de Eventos · Integraciones Corporativas · Regalos</span>
         <h2 class="section-heading" style="color: #ffffff;">Planes Empresariales, Eventos &amp; Bonos de Regalo</h2>
       </div>
       <a
@@ -645,9 +699,9 @@
           <div class="corp-price">Monto Flexible <span>/ Personalizable</span></div>
           <ul class="corp-list">
             <li>Bonos de regalo físicos o digitales por el valor o plan que elijas</li>
-            <li>Eventos exclusivos: Sunset Termal &amp; Live Music ($110.000/pareja los viernes)</li>
-            <li>Wildness Night + Stay Experience con DJ Set ($800.000/pareja)</li>
-            <li>Cena y Fiesta de Fin de Año con música en vivo y brindis</li>
+            <li>Eventos exclusivos: Atardecer Termal con música en vivo ($110.000/pareja los viernes)</li>
+            <li>Noches especiales con DJ en vivo y hospedaje campestre ($800.000/pareja)</li>
+            <li>Planes de Fin de Año en La Calera desde $100.000 hasta $600.000</li>
           </ul>
         </div>
         <a
@@ -701,10 +755,10 @@
       </div>
     </div>
 
-    <!-- 14 Real Photos Gallery -->
+    <!-- 14 Real Photos Gallery con Filtros y Lightbox Ampliado -->
     <div class="section-header">
       <div>
-        <span class="section-eyebrow">Fotografía Real de Nuestras Instalaciones</span>
+        <span class="section-eyebrow">Fotografía Real de Nuestras Instalaciones · Haz clic para ampliar</span>
         <h2 class="section-heading">Nuestra Galería Oficial en La Calera</h2>
       </div>
       <a
@@ -716,7 +770,74 @@
         Ver más en Instagram →
       </a>
     </div>
+    <div class="gallery-filters" role="tablist" aria-label="Filtros de galería">
+      <button type="button" class="filter-tab is-active clickable" data-gallery-filter="all">Todas (14)</button>
+      <button type="button" class="filter-tab clickable" data-gallery-filter="termales">Termales</button>
+      <button type="button" class="filter-tab clickable" data-gallery-filter="spa">Spa &amp; Zonas Húmedas</button>
+      <button type="button" class="filter-tab clickable" data-gallery-filter="hospedaje">Glamping &amp; Hotel</button>
+      <button type="button" class="filter-tab clickable" data-gallery-filter="gastronomia">Gastronomía &amp; Club</button>
+    </div>
     <div id="duchiGalleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <!-- SECTION D2: BLOG & GUÍAS DE BIENESTAR (Contenido Real Indexado de Club Duchi) -->
+  <section id="blogSection" class="duchi-section duchi-section--stone" aria-label="Blog y Guías de Bienestar Club Duchi">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Blog Oficial &amp; Guías de Bienestar</span>
+        <h2 class="section-heading">Artículos sobre Aguas Termales, Spa y Escapadas en La Calera</h2>
+      </div>
+    </div>
+
+    <div class="blog-grid">
+      <article class="blog-card">
+        <img
+          src="https://clubduchi.com/wp-content/uploads/2025/07/Portada-termales-club_duchi.webp"
+          alt="Aguas Termales certificadas en Club Duchi La Calera"
+          loading="lazy"
+        />
+        <div class="blog-card-body">
+          <span class="feature-box-tag">Artículo Oficial · clubduchi.com/aguas-termales</span>
+          <h3 class="feature-box-title">Aguas Termales: Beneficios Alcalinos y Mineromedicinales</h3>
+          <p class="feature-box-desc">
+            Descubre por qué las aguas termales de Club Duchi —alcalinas, naturalmente carbonatadas, ricas en calcio y magnesio y libres de azufre y hierro— favorecen la relajación muscular y la oxigenación bajo la pirámide energética.
+          </p>
+          <button type="button" class="see-all-pill clickable" data-blog-open="aguas-termales">Leer artículo completo →</button>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <img
+          src="https://clubduchi.com/wp-content/uploads/2025/05/Portada-Planes-Club-Duchi.webp"
+          alt="Circuito de Spa e Hidroterapia en Club Duchi"
+          loading="lazy"
+        />
+        <div class="blog-card-body">
+          <span class="feature-box-tag">Guía de Bienestar · Hidroterapia</span>
+          <h3 class="feature-box-title">Cómo Aprovechar el Contraste Térmico (40°C, 38°C y 34°C)</h3>
+          <p class="feature-box-desc">
+            Recomendaciones prácticas para alternar entre nuestras piscinas termales, la piscina mineromedicinal, el baño turco de eucalipto, el sauna herbal y el jacuzzi romano durante tu circuito de spa.
+          </p>
+          <button type="button" class="see-all-pill clickable" data-blog-open="contraste-termico">Leer guía completa →</button>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <img
+          src="https://clubduchi.com/wp-content/uploads/2025/09/portada-glamping-duchi.png"
+          alt="Escapada romántica y glamping piramidal en La Calera"
+          loading="lazy"
+        />
+        <div class="blog-card-body">
+          <span class="feature-box-tag">Escapadas · A 30 Minutos de Bogotá</span>
+          <h3 class="feature-box-title">Qué Llevar y Cómo Preparar tu Escapada en Pareja</h3>
+          <p class="feature-box-desc">
+            Todo lo que debes saber antes de subir por la vía Bogotá–La Calera (Km 9): horarios de ingreso (3:30 p. m.), alquiler de batas y toallas en recepción, celebraciones de cumpleaños o aniversario y normas del club.
+          </p>
+          <button type="button" class="see-all-pill clickable" data-blog-open="guia-escapada">Leer guía completa →</button>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- SECTION E: TESTIMONIOS REALES DE GOOGLE (1.665 RESEÑAS) & PREGUNTAS FRECUENTES REALES -->
@@ -740,7 +861,18 @@
                 <span class="google-score-num" style="font-size: 28px;">4.3</span>
                 <span class="stars-row">★★★★★</span>
               </div>
-              <div style="font-size: 12.5px; color: var(--light-muted);">Basado en 1.665 reseñas reales en Google</div>
+              <div style="font-size: 12.5px; color: var(--light-muted);">
+                Basado en 1.665 reseñas reales en Google ·
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Club+Dhuchi+Termales+La+Calera"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="clickable"
+                  style="color: var(--forest-primary); text-decoration: underline; font-weight: 700;"
+                >
+                  Ver fuente en Google Maps →
+                </a>
+              </div>
             </div>
           </div>
 
@@ -815,11 +947,101 @@
               <span>+</span>
             </button>
             <div class="faq-answer">
-              Los planes de Hospedaje (Glamping y Habitación), Escapada en Habitación, Pasadías Empresariales y los planes de Termales + Almuerzo / Parrillada / Snack incluyen alimentación según el detalle de cada plan (las bebidas no están incluidas salvo que el plan lo especifique). En planes como Spa Pareja puedes adicionar platos a la carta en nuestros dos restaurantes.
+              No todos los planes incluyen alimentación. Cada experiencia indica claramente qué incluye y, según el plan que elijas, puedes encontrar opciones como snack, menú gourmet, menú premium, parrillada en Río Parrilla o sushi.
             </div>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Políticas Transparentes de Cancelación, Reprogramación y Penalidades -->
+    <div style="margin-top: 48px;">
+      <span class="section-eyebrow">Políticas Oficiales · Grupo Empresarial Dhuchi S. A. S</span>
+      <h3 class="section-heading" style="font-size: clamp(22px, 2vw, 30px);">Condiciones Visibles Antes de Confirmar tu Reserva</h3>
+      <div class="policies-grid">
+        <div class="policy-highlight-card">
+          <div class="pillar-num" style="font-size: 18px;">01 · No Devolución</div>
+          <p class="pillar-desc">No se realiza devolución de dinero por cancelación. Si no puedes asistir, tu reserva es transferible/endosable a otra persona.</p>
+        </div>
+        <div class="policy-highlight-card">
+          <div class="pillar-num" style="font-size: 18px;">02 · 48 Horas Sin Multa</div>
+          <p class="pillar-desc">El reagendamiento solicitado con mínimo <strong>48 horas de anticipación</strong> se realiza sin multa (sujeto a disponibilidad).</p>
+        </div>
+        <div class="policy-highlight-card">
+          <div class="pillar-num" style="font-size: 18px;">03 · Hospedaje (30%)</div>
+          <p class="pillar-desc">Para determinados planes de hospedaje (habitación o glamping), incumplir el plazo de 48 horas conlleva penalización del <strong>30%</strong>.</p>
+        </div>
+        <div class="policy-highlight-card">
+          <div class="pillar-num" style="font-size: 18px;">04 · Pasadías ($30.000)</div>
+          <p class="pillar-desc">Para determinados planes de pasadía fuera del plazo de 48 horas aplica penalización de <strong>$30.000 por persona</strong> (según políticas publicadas).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION E2: MAPA INTERACTIVO, CÓMO LLEGAR DESDE BOGOTÁ Y NEWSLETTER -->
+  <section id="mapaSection" class="duchi-section" aria-label="Mapa interactivo y cómo llegar a Club Duchi">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Kilómetro 9 Vía Bogotá – La Calera · Coordenadas Exactas</span>
+        <h2 class="section-heading">Cómo Llegar desde Bogotá &amp; Mapa Interactivo</h2>
+      </div>
+      <a
+        href="https://www.google.com/maps?q=4.6776651,-73.9940929"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="see-all-pill clickable"
+      >
+        Abrir Ruta en Google Maps →
+      </a>
+    </div>
+
+    <div class="map-split">
+      <div class="map-frame-wrap">
+        <iframe
+          title="Mapa Interactivo Club Duchi La Calera"
+          src="https://maps.google.com/maps?q=4.6776651,-73.9940929&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      <div class="map-directions-card">
+        <div>
+          <span class="feature-box-tag">Indicaciones Oficiales de Acceso</span>
+          <h3 class="feature-box-title">A solo 20–30 minutos de Bogotá</h3>
+          <p class="feature-box-desc" style="margin-bottom: 14px;">
+            Sal desde Bogotá subiendo por la <strong>Calle 82 o la Carrera 7ma</strong> hacia La Calera hasta el <strong>Kilómetro 9 Vía Bogotá – La Calera</strong>. Al pasar el <strong>Río Teusacá</strong>, gira a la izquierda y verás los apartamentos <strong>Green Park</strong>. Club Duchi está ubicado justo al lado de estos apartamentos.
+          </p>
+          <ul style="list-style: none; font-size: 13.5px; line-height: 1.75; color: var(--ink);">
+            <li>✓ <strong>Acceso vehicular:</strong> Vía apta para todo tipo de vehículos, incluidos automóviles bajos.</li>
+            <li>✓ <strong>Parqueadero:</strong> Disponible en las instalaciones del club.</li>
+            <li>✓ <strong>Accesibilidad:</strong> Por su arquitectura campestre en montaña con escaleras, no es apto para movilidad reducida.</li>
+          </ul>
+        </div>
+        <a
+          href="https://api.whatsapp.com/send?phone=573152407088&text=Hola%20Club%20Duchi%2C%20me%20pueden%20compartir%20la%20ubicaci%C3%B3n%20en%20tiempo%20real"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-luxury clickable"
+        >
+          Pedir Ubicación por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Newsletter de Promociones y Temporadas Especiales -->
+    <div class="newsletter-strip">
+      <div style="max-width: 480px;">
+        <span class="section-eyebrow" style="color: #a8cfa6;">Promociones, Temporadas &amp; Bonos de Regalo</span>
+        <h3 style="font-family: 'Gilda Display', serif; font-size: 26px; margin-bottom: 6px;">Recibe Novedades y Ofertas de Club Duchi</h3>
+        <p style="font-size: 13.5px; color: rgba(255,255,255,0.78);">
+          Suscríbete para recibir acceso anticipado a promociones de pareja, fechas de música en vivo, bonos digitales y temporada de Fin de Año.
+        </p>
+      </div>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" id="newsletterEmail" placeholder="Tu correo electrónico..." required aria-label="Correo electrónico para promociones" />
+        <button type="submit" class="btn-luxury clickable">Suscribirme</button>
+      </form>
     </div>
   </section>
 
@@ -924,7 +1146,7 @@
     <div class="detail-container">
       <!-- Breadcrumb -->
       <div class="detail-breadcrumb">
-        <button type="button" id="detailHomeCrumb" class="clickable">Home</button>
+        <button type="button" id="detailHomeCrumb" class="clickable">Inicio</button>
         <span>›</span>
         <span>Planes Club Duchi</span>
         <span>›</span>
@@ -966,7 +1188,7 @@
           <h2 id="detailTitle" class="detail-title detail-stagger">Spa Pareja (x 2 Personas)</h2>
 
           <div class="detail-host-row detail-stagger">
-            <span>Hosted by</span>
+            <span>Operado por</span>
             <img
               class="detail-host-avatar"
               src="https://clubduchi.com/wp-content/uploads/2026/08/ChIJmUHYe0-QP44Rm6dGqPYx3ME.jpg"
@@ -980,47 +1202,121 @@
 
           <ul id="detailInclusions" class="detail-inclusions detail-stagger"></ul>
 
-          <!-- Booking Card -->
+          <!-- Tarjeta de Reserva en 4 Pasos (Extras · Fecha/Hora · Datos+Políticas · Pago/Carrito) -->
           <div class="detail-booking-card detail-stagger">
             <div class="booking-price-row">
               <div id="detailPrice" class="booking-price">$499.000 <span>/ 2 personas</span></div>
-              <span id="detailScheduleTag" class="booking-schedule-tag">Sábados y Domingos</span>
+              <span id="detailScheduleTag" class="booking-schedule-tag">Sábados y domingos</span>
             </div>
 
-            <div class="booking-dates-box">
-              <div class="booking-date-col">
-                <span>Check In / Visita</span>
-                <strong id="detailCheckInText">22 Dic 2026</strong>
-              </div>
-              <div class="booking-date-col">
-                <span>Check Out / Turno</span>
-                <strong id="detailCheckOutText">27 Dic 2026</strong>
-              </div>
+            <!-- Pestañas de los 4 Pasos -->
+            <div class="booking-steps-tabs" role="tablist">
+              <button type="button" class="booking-step-tab is-active clickable" data-booking-step="1">1. Extras</button>
+              <button type="button" class="booking-step-tab clickable" data-booking-step="2">2. Fecha/Hora</button>
+              <button type="button" class="booking-step-tab clickable" data-booking-step="3">3. Datos</button>
+              <button type="button" class="booking-step-tab clickable" data-booking-step="4">4. Pago</button>
             </div>
 
-            <div class="booking-guests-row">
-              <span>Visitantes</span>
-              <div class="visitor-stepper">
-                <button type="button" id="detailGuestMinus" class="stepper-btn clickable">−</button>
-                <span id="detailGuestsVal" class="stepper-val">2</span>
-                <button type="button" id="detailGuestPlus" class="stepper-btn clickable">+</button>
+            <!-- PASO 1: Extras Reales de Recepción -->
+            <div class="booking-step-panel is-active" data-step-panel="1">
+              <div class="extras-list">
+                <div class="extra-option">
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Alquiler de Toalla" data-extra-price="10000" /> Alquiler de Toalla</label>
+                  <strong>+$10.000</strong>
+                </div>
+                <div class="extra-option">
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Alquiler de Bata de Spa" data-extra-price="15000" /> Alquiler de Bata de Spa</label>
+                  <strong>+$15.000</strong>
+                </div>
+                <div class="extra-option">
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Compra de Gorro de Baño" data-extra-price="2500" /> Gorro de Baño (Obligatorio)</label>
+                  <strong>+$2.500</strong>
+                </div>
+                <div class="extra-option">
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Sandalias Antideslizantes" data-extra-price="20000" /> Sandalias Antideslizantes</label>
+                  <strong>+$20.000</strong>
+                </div>
               </div>
+              <button type="button" class="book-wa-pill clickable" style="width: 100%;" data-next-step="2">Continuar a Fecha y Hora →</button>
             </div>
 
-            <div class="booking-cta-row">
-              <button type="button" id="detailBookNowBtn" class="book-now-pill clickable">
-                Book Now · Pre-reservar
+            <!-- PASO 2: Fecha, Franja Horaria y Visitantes -->
+            <div class="booking-step-panel" data-step-panel="2">
+              <div class="booking-dates-box">
+                <div class="booking-date-col">
+                  <span>Llegada / Visita</span>
+                  <strong id="detailCheckInText">22 Dic 2026</strong>
+                </div>
+                <div class="booking-date-col">
+                  <span>Salida / Turno</span>
+                  <strong id="detailCheckOutText">27 Dic 2026</strong>
+                </div>
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label for="detailTimeSlot" style="display: block; font-size: 11.5px; font-weight: 700; color: var(--light-muted); margin-bottom: 4px;">FRANJA HORARIA SUGERIDA</label>
+                <select id="detailTimeSlot" class="catalog-select clickable" style="width: 100%;">
+                  <option value="9:00 a. m. – 12:00 m.">9:00 a. m. – 12:00 m.</option>
+                  <option value="12:00 m. – 3:00 p. m.">12:00 m. – 3:00 p. m.</option>
+                  <option value="2:00 p. m. – 5:00 p. m.">2:00 p. m. – 5:00 p. m.</option>
+                  <option value="Ingreso 3:30 p. m. (Hospedaje)">Ingreso 3:30 p. m. (Hospedaje)</option>
+                </select>
+              </div>
+              <div class="booking-guests-row">
+                <span>Visitantes</span>
+                <div class="visitor-stepper">
+                  <button type="button" id="detailGuestMinus" class="stepper-btn clickable">−</button>
+                  <span id="detailGuestsVal" class="stepper-val">2</span>
+                  <button type="button" id="detailGuestPlus" class="stepper-btn clickable">+</button>
+                </div>
+              </div>
+              <button type="button" class="book-wa-pill clickable" style="width: 100%;" data-next-step="3">Continuar a Datos Personales →</button>
+            </div>
+
+            <!-- PASO 3: Datos Personales + Políticas Visibles Antes de Confirmar -->
+            <div class="booking-step-panel" data-step-panel="3">
+              <div class="booking-form-grid">
+                <input type="text" id="bookingName" class="catalog-input" placeholder="Nombre completo" />
+                <input type="tel" id="bookingPhone" class="catalog-input" placeholder="WhatsApp (+57)" />
+                <input type="email" id="bookingEmail" class="catalog-input full-span" placeholder="Correo electrónico" />
+              </div>
+              <div class="booking-policy-box">
+                <strong>Políticas antes de confirmar:</strong> No hay devolución de dinero por cancelación. Reagendamiento sin multa con <strong>48 horas</strong> de anticipación (fuera de plazo aplica penalización del <strong>30%</strong> en hospedaje o <strong>$30.000/persona</strong> en pasadías; reserva endosable a otra persona). Ingreso permitido para mayores de 4 años y menores de 70 años con documento físico.
+              </div>
+              <label class="booking-policy-check clickable">
+                <input type="checkbox" id="bookingPolicyAccept" checked />
+                <span>He leído y acepto las políticas y condiciones de Club Duchi.</span>
+              </label>
+              <button type="button" class="book-wa-pill clickable" style="width: 100%;" data-next-step="4">Continuar a Etapa de Pago →</button>
+            </div>
+
+            <!-- PASO 4: Etapa Independiente de Pago / Carrito / WhatsApp -->
+            <div class="booking-step-panel" data-step-panel="4">
+              <div class="booking-subtotal-bar">
+                <span>Total estimado (Plan + Extras):</span>
+                <span id="detailTotalComputed">$499.000 COP</span>
+              </div>
+              <div class="booking-cta-row" style="margin-bottom: 8px;">
+                <button type="button" id="detailAddToCartBtn" class="book-now-pill clickable">
+                  Agregar al Carrito
+                </button>
+                <a
+                  id="detailWhatsAppBtn"
+                  href="https://api.whatsapp.com/send?phone=573152407088"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-wa-pill clickable"
+                >
+                  <span>Confirmar por WhatsApp</span>
+                </a>
+              </div>
+              <button type="button" id="detailBookNowBtn" class="see-all-pill clickable" style="width: 100%; text-align: center;">
+                Simular Pago en Línea (Bold Pagos · Demo)
               </button>
-              <a
-                id="detailWhatsAppBtn"
-                href="https://api.whatsapp.com/send?phone=573152407088"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="book-wa-pill clickable"
-              >
-                <span>Confirmar por WhatsApp</span>
-              </a>
             </div>
+
+            <p style="margin-top: 12px; font-size: 11.5px; line-height: 1.5; color: var(--light-muted);">
+              * Nota Demo WebZap: El procedimiento final de reservas y pasarela de pago se dialoga y define directamente con el cliente.
+            </p>
           </div>
 
           <!-- Rating Row between Hairlines -->
@@ -1093,9 +1389,9 @@
         </div>
       </div>
 
-      <!-- Similar Places to Stay (4 Cards) -->
+      <!-- Otros Planes Similares (4 Tarjetas) -->
       <div class="similar-section">
-        <h3 class="section-heading" style="margin-bottom: 22px;">Similar Places to Stay &amp; Thermal Plans</h3>
+        <h3 class="section-heading" style="margin-bottom: 22px;">Otros Planes y Experiencias Similares</h3>
         <div id="similarStaysGrid" class="stays-grid"></div>
       </div>
     </div>
@@ -1142,6 +1438,103 @@
       </svg>
       <span>Reservar por WhatsApp</span>
     </button>
+  </div>
+
+  <!-- ========================================================================
+       MODALES INTERACTIVOS: LIGHTBOX, COMPARADOR, CARRITO, CUENTA Y BLOG
+       ======================================================================== -->
+
+  <!-- Lightbox Ampliado de Galería -->
+  <div id="galleryLightbox" class="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Fotografía ampliada Club Duchi" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Club Duchi Termales &amp; Spa · La Calera</span>
+        <div class="lightbox-nav-btns">
+          <button type="button" id="lightboxPrev" class="lightbox-btn clickable">‹ Anterior</button>
+          <button type="button" id="lightboxNext" class="lightbox-btn clickable">Siguiente ›</button>
+          <button type="button" id="lightboxClose" class="lightbox-btn clickable">✕ Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Comparador de Planes -->
+  <div id="compareModal" class="utility-modal" aria-hidden="true">
+    <div class="utility-modal-card">
+      <div class="utility-modal-head">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 2px;">Comparador Interactivo</span>
+          <h3 class="section-heading" style="font-size: 26px;">Compara tus Experiencias en Club Duchi</h3>
+        </div>
+        <button type="button" id="closeCompareModal" class="see-all-pill clickable">✕ Cerrar</button>
+      </div>
+      <div id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- Carrito de Compras Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-label="Carrito de reservas">
+    <div class="cart-drawer-head">
+      <h3 style="font-family: 'Gilda Display', serif; font-size: 22px;">Tu Carrito de Reservas</h3>
+      <button type="button" id="closeCartBtn" class="see-all-pill clickable" style="padding: 5px 12px;">✕</button>
+    </div>
+    <div id="cartItemsBody" class="cart-drawer-body"></div>
+    <div class="cart-drawer-foot">
+      <div class="booking-subtotal-bar" style="margin-bottom: 10px;">
+        <span>Total del Carrito:</span>
+        <span id="cartTotalLabel">$0 COP</span>
+      </div>
+      <a
+        id="cartCheckoutWaBtn"
+        href="https://api.whatsapp.com/send?phone=573152407088"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="book-wa-pill clickable"
+        style="width: 100%; margin-bottom: 8px;"
+      >
+        Finalizar Pedido por WhatsApp
+      </a>
+      <p style="font-size: 11px; color: var(--light-muted); text-align: center;">
+        * Etapa de pago directo (Bold) configurable tras reunión con Club Duchi.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Modal Mi Cuenta / Registro de Clientes Recurrentes -->
+  <div id="accountModal" class="utility-modal" aria-hidden="true">
+    <div class="utility-modal-card" style="max-width: 480px;">
+      <div class="utility-modal-head">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 2px;">Portal Clientes Recurrentes</span>
+          <h3 class="section-heading" style="font-size: 24px;">Mi Cuenta Club Duchi</h3>
+        </div>
+        <button type="button" id="closeAccountModal" class="see-all-pill clickable">✕</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 16px;">
+        Guarda tus planes favoritos, consulta tu historial de visitas y agiliza tus futuras reservas en Club Duchi.
+      </p>
+      <form id="accountForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="text" id="accName" class="catalog-input" placeholder="Nombre completo" required />
+        <input type="email" id="accEmail" class="catalog-input" placeholder="Correo electrónico" required />
+        <input type="tel" id="accPhone" class="catalog-input" placeholder="Celular / WhatsApp (+57)" required />
+        <button type="submit" class="btn-luxury clickable" style="width: 100%; margin-top: 4px;">
+          Ingresar / Crear Cuenta Demo
+        </button>
+      </form>
+      <div id="accountFeedback" style="margin-top: 12px; font-size: 13px; color: var(--forest-primary); font-weight: 600;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Lector de Blog -->
+  <div id="blogModal" class="utility-modal" aria-hidden="true">
+    <div class="utility-modal-card" style="max-width: 720px;">
+      <div class="utility-modal-head">
+        <h3 id="blogModalTitle" class="section-heading" style="font-size: 26px;">Artículo</h3>
+        <button type="button" id="closeBlogModal" class="see-all-pill clickable">✕ Cerrar</button>
+      </div>
+      <div id="blogModalBody" style="font-size: 14.5px; line-height: 1.72; color: var(--muted);"></div>
+    </div>
   </div>
 
   <!-- Distintivo flotante oficial WebZap Demo -->

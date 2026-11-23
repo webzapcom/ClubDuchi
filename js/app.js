@@ -508,27 +508,44 @@ const DUCHI_PLANS = [
   }
 ];
 
-// 3. REAL 14 GALLERY PHOTOS FROM CLUBDUCHI.COM
+// 3. REAL 14 GALLERY PHOTOS FROM CLUBDUCHI.COM (Categorized for Filter + Lightbox)
 const DUCHI_GALLERY = [
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-1.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-2.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-3.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-4.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-5.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-6.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-7.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-8.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-9.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-10.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-11.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-12.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-13.png',
-  'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-14.png'
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-1.png', cat: 'termales', caption: 'Piscinas termales y entorno natural en Club Duchi La Calera' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-2.png', cat: 'spa', caption: 'Circuito de spa y zonas de relajación en pareja' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-3.png', cat: 'termales', caption: 'Aguas termales certificadas a solo 30 minutos de Bogotá' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-4.png', cat: 'spa', caption: 'Espacios húmedos, sauna herbal y baño turco de eucalipto' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-5.png', cat: 'hospedaje', caption: 'Alojamiento campestre y descanso rodeado de montaña' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-6.png', cat: 'gastronomia', caption: 'Gastronomía gourmet y espacios junto al Río Teusacá' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-7.png', cat: 'spa', caption: 'Masajes relajantes y terapias de bienestar integral' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-8.png', cat: 'termales', caption: 'Aguas alcalinas y mineromedicinales en La Calera' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-9.png', cat: 'hospedaje', caption: 'Reserva forestal y senderos ecológicos de Club Duchi' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-10.png', cat: 'gastronomia', caption: 'Restaurante campestre y parrilladas en Río Parrilla' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-11.png', cat: 'termales', caption: 'Piscina termal bajo la pirámide energética' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-12.png', cat: 'hospedaje', caption: 'Glampings piramidales y habitaciones privadas' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-13.png', cat: 'spa', caption: 'Hidroterapia, jacuzzi romano y renovación corporal' },
+  { url: 'https://clubduchi.com/wp-content/uploads/2025/05/Club-Duchi-Galeria-14.png', cat: 'gastronomia', caption: 'Experiencias, eventos y celebraciones en Club Duchi' }
 ];
+
+// Helper to parse COP string like "$499.000" -> 499000
+function parseCop(str) {
+  return parseInt(String(str).replace(/[^0-9]/g, ''), 10) || 0;
+}
+
+function formatCop(num) {
+  return '$' + Number(num || 0).toLocaleString('es-CO');
+}
 
 // ==========================================================================
 // APPLICATION STATE
 // ==========================================================================
+function loadSavedFavorites() {
+  try {
+    const raw = localStorage.getItem('duchi_favorites');
+    if (raw) return new Set(JSON.parse(raw));
+  } catch (e) {}
+  return new Set(['spa-pareja', 'hospedaje-glamping-spa']);
+}
+
 const state = {
   currentSlide: 0,
   isWiping: false,
@@ -536,16 +553,23 @@ const state = {
   kenBurnsStart: performance.now(),
   pointerX: 0,
   pointerY: 0,
-  activeFilter: 'featured', // 'featured' shows the 8 signature cards; 'all' shows all 14
-  likedIds: new Set(['spa-pareja', 'hospedaje-glamping-spa']),
+  activeFilter: 'featured',
+  searchQuery: '',
+  priceRange: 'all',
+  onlyFavorites: false,
+  likedIds: loadSavedFavorites(),
+  compareIds: [],
+  cart: [],
+  activeGalleryFilter: 'all',
+  lightboxIndex: 0,
   // Search & Booking state
   selectedDestLabel: 'Km 9 Vía La Calera',
   selectedCategoryFilter: 'featured',
-  checkInDate: new Date(2026, 11, 22), // Dec 22, 2026
-  checkOutDate: new Date(2026, 11, 27), // Dec 27, 2026
+  checkInDate: new Date(2026, 11, 22),
+  checkOutDate: new Date(2026, 11, 27),
   pickingCheckOut: false,
   calYear: 2026,
-  calMonth: 11, // December (0-indexed)
+  calMonth: 11,
   adults: 2,
   children: 0,
   activePlan: null
@@ -602,36 +626,63 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================================================
-// 2. CUSTOM CURSOR
+// 2. CUSTOM CURSOR (rAF-throttled + Pure GPU scale — Zero Chrome Layout Thrash)
 // ==========================================================================
 function initCustomCursor() {
   const cursor = document.getElementById('customCursor');
   if (!cursor) return;
 
-  window.addEventListener('mousemove', (e) => {
-    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+  let mouseX = -100;
+  let mouseY = -100;
+  let isHover = false;
+  let isPressed = false;
+  let cursorTicking = false;
 
-    // Update pointer normalized coordinates for subtle Ken Burns parallax
-    state.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-    state.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
+  function renderCursor() {
+    cursorTicking = false;
+    const scale = isPressed ? 1.65 : isHover ? 1.42 : 1;
+    cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) scale(${scale})`;
+  }
+
+  function scheduleCursor() {
+    if (!cursorTicking) {
+      cursorTicking = true;
+      requestAnimationFrame(renderCursor);
+    }
+  }
+
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      scheduleCursor();
+    },
+    { passive: true }
+  );
 
   window.addEventListener('mousedown', () => {
+    isPressed = true;
     cursor.classList.add('is-pressed');
+    scheduleCursor();
   });
 
   window.addEventListener('mouseup', () => {
+    isPressed = false;
     cursor.classList.remove('is-pressed');
+    scheduleCursor();
   });
 
   document.addEventListener('mouseover', (e) => {
-    const clickable = e.target.closest(
-      'a, button, .stay-card, .rail-thumb, .search-field, .gallery-item, .faq-question, [role="button"]'
+    const clickable = Boolean(
+      e.target.closest(
+        'a, button, .stay-card, .rail-thumb, .search-field, .gallery-item, .faq-question, [role="button"]'
+      )
     );
-    if (clickable) {
-      cursor.classList.add('is-hover');
-    } else {
-      cursor.classList.remove('is-hover');
+    if (clickable !== isHover) {
+      isHover = clickable;
+      cursor.classList.toggle('is-hover', isHover);
+      scheduleCursor();
     }
   });
 }
@@ -1198,13 +1249,47 @@ function renderPlansGrid() {
   if (!grid) return;
 
   let filteredPlans = DUCHI_PLANS;
-  if (state.activeFilter === 'featured') {
+
+  // Apply category filter unless searching or viewing only favorites
+  if (state.onlyFavorites) {
+    filteredPlans = filteredPlans.filter((p) => state.likedIds.has(p.id));
+  } else if (state.activeFilter === 'featured' && !state.searchQuery && state.priceRange === 'all') {
     filteredPlans = DUCHI_PLANS.slice(0, 8);
-  } else if (state.activeFilter !== 'all') {
-    filteredPlans = DUCHI_PLANS.filter((p) => p.category === state.activeFilter);
+  } else if (state.activeFilter !== 'all' && state.activeFilter !== 'featured') {
+    filteredPlans = filteredPlans.filter((p) => p.category === state.activeFilter);
+  }
+
+  // Apply text search filter
+  if (state.searchQuery.trim()) {
+    const q = state.searchQuery.trim().toLowerCase();
+    filteredPlans = filteredPlans.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.categoryLabel.toLowerCase().includes(q) ||
+        p.inclusions.some((inc) => inc.toLowerCase().includes(q))
+    );
+  }
+
+  // Apply price range filter
+  if (state.priceRange !== 'all') {
+    filteredPlans = filteredPlans.filter((p) => {
+      const val = parseCop(p.priceFormatted);
+      if (state.priceRange === 'low') return val <= 260000;
+      if (state.priceRange === 'mid') return val > 260000 && val <= 700000;
+      if (state.priceRange === 'high') return val > 700000;
+      return true;
+    });
   }
 
   grid.innerHTML = '';
+
+  if (filteredPlans.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: rgba(255,255,255,0.75); border-radius: 16px; color: var(--muted);">
+      No se encontraron planes con ese filtro. Prueba limpiando la búsqueda o seleccionando <strong>Ver Todos (15 Planes)</strong>.
+    </div>`;
+    return;
+  }
 
   filteredPlans.forEach((plan, index) => {
     const card = createPlanCardElement(plan, index);
@@ -1212,10 +1297,12 @@ function renderPlansGrid() {
   });
 
   observeCardEntrances();
+  updateUtilityCounters();
 }
 
 function createPlanCardElement(plan, index) {
   const isLiked = state.likedIds.has(plan.id);
+  const isCompared = state.compareIds.includes(plan.id);
   const article = document.createElement('article');
   article.className = 'stay-card clickable';
   article.dataset.planId = plan.id;
@@ -1225,6 +1312,9 @@ function createPlanCardElement(plan, index) {
     <img class="stay-card-img" src="${plan.photo}" alt="${plan.name} - Club Duchi La Calera" loading="lazy" />
     <div class="stay-card-gradient"></div>
     <div class="stay-price-pill">${plan.priceFormatted} <span>${plan.priceUnit}</span></div>
+    <button type="button" class="stay-compare-btn clickable ${isCompared ? 'is-selected' : ''}" title="Comparar este plan">
+      ${isCompared ? '✓ Comparar' : '+ Comparar'}
+    </button>
     <button type="button" class="stay-heart-btn ${isLiked ? 'is-liked' : ''}" aria-label="Guardar ${plan.name}">
       <svg viewBox="0 0 24 24">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -1249,7 +1339,20 @@ function createPlanCardElement(plan, index) {
     </div>
   `;
 
-  // Heart toggle
+  // Compare toggle
+  const compareBtn = article.querySelector('.stay-compare-btn');
+  compareBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const idx = state.compareIds.indexOf(plan.id);
+    if (idx > -1) {
+      state.compareIds.splice(idx, 1);
+    } else if (state.compareIds.length < 3) {
+      state.compareIds.push(plan.id);
+    }
+    renderPlansGrid();
+  });
+
+  // Heart toggle (persisted in localStorage)
   const heartBtn = article.querySelector('.stay-heart-btn');
   heartBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1260,8 +1363,13 @@ function createPlanCardElement(plan, index) {
       state.likedIds.add(plan.id);
       heartBtn.classList.add('is-liked');
     }
+    try {
+      localStorage.setItem('duchi_favorites', JSON.stringify(Array.from(state.likedIds)));
+    } catch (err) {}
     heartBtn.classList.add('is-popping');
     setTimeout(() => heartBtn.classList.remove('is-popping'), 260);
+    updateUtilityCounters();
+    if (state.onlyFavorites) renderPlansGrid();
   });
 
   // Card click -> shared-element flight to detail page
@@ -1271,6 +1379,15 @@ function createPlanCardElement(plan, index) {
   });
 
   return article;
+}
+
+function updateUtilityCounters() {
+  const favEl = document.getElementById('favCountLabel');
+  const cmpEl = document.getElementById('compareCountLabel');
+  const cartEl = document.getElementById('navCartCount');
+  if (favEl) favEl.textContent = state.likedIds.size;
+  if (cmpEl) cmpEl.textContent = state.compareIds.length;
+  if (cartEl) cartEl.textContent = state.cart.length;
 }
 
 function observeCardEntrances() {
@@ -1350,11 +1467,11 @@ function initDetailOverlay() {
     }
   });
 
-  // Book Now pill turns green & reads "Reservado ✓"
+  // Botón de pre-reserva demo cambia a verde en español
   const bookNowBtn = document.getElementById('detailBookNowBtn');
   bookNowBtn?.addEventListener('click', () => {
     bookNowBtn.classList.add('is-booked');
-    bookNowBtn.textContent = 'Booked ✓ · Pre-reserva Lista';
+    bookNowBtn.textContent = 'Pre-reserva Registrada ✓';
   });
 }
 
@@ -1479,12 +1596,17 @@ function populateDetailContent(plan) {
   document.getElementById('detailPrice').innerHTML = `${plan.priceFormatted} <span>${plan.priceUnit}</span>`;
   document.getElementById('detailScheduleTag').textContent = plan.schedule;
 
-  // Reset Book Now button
+  // Reset botón de pre-reserva y pasos del flujo de reserva
   const bookNowBtn = document.getElementById('detailBookNowBtn');
   if (bookNowBtn) {
     bookNowBtn.classList.remove('is-booked');
-    bookNowBtn.textContent = 'Book Now · Pre-reservar';
+    bookNowBtn.textContent = 'Simular Pago en Línea (Bold Pagos · Demo)';
   }
+  document.querySelectorAll('.booking-extra-chk').forEach((chk) => {
+    chk.checked = false;
+  });
+  setDetailBookingStep(1);
+  recalcDetailSubtotal();
 
   updateDateLabels();
   updateVisitorsUI();
@@ -1526,19 +1648,57 @@ function closeDetailPage() {
 }
 
 // ==========================================================================
-// 8. GALLERY, FAQ & FLOATING WHATSAPP CONCIERGE
+// 8. GALLERY (FILTROS + LIGHTBOX), FAQ & FLOATING WHATSAPP CONCIERGE
 // ==========================================================================
+function getFilteredGallery() {
+  if (state.activeGalleryFilter === 'all') return DUCHI_GALLERY;
+  return DUCHI_GALLERY.filter((item) => item.cat === state.activeGalleryFilter);
+}
+
 function renderGallery() {
   const grid = document.getElementById('duchiGalleryGrid');
   if (!grid) return;
 
-  grid.innerHTML = DUCHI_GALLERY.map(
-    (url, idx) => `
-    <a href="https://www.instagram.com/clubduchi_oficial/?hl=es" target="_blank" rel="noopener noreferrer" class="gallery-item clickable" title="Ver en Instagram Oficial @clubduchi_oficial (Foto ${idx + 1})">
-      <img src="${url}" alt="Club Duchi Termales & Spa La Calera - Galería Oficial ${idx + 1}" loading="lazy" />
-    </a>
+  const items = getFilteredGallery();
+  grid.innerHTML = items
+    .map(
+      (item, idx) => `
+    <button type="button" class="gallery-item clickable" data-gallery-idx="${idx}" title="Ampliar fotografía: ${item.caption}">
+      <img src="${item.url}" alt="${item.caption}" loading="lazy" />
+    </button>
   `
-  ).join('');
+    )
+    .join('');
+
+  grid.querySelectorAll('.gallery-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openGalleryLightbox(parseInt(btn.dataset.galleryIdx, 10) || 0);
+    });
+  });
+}
+
+function openGalleryLightbox(index) {
+  const items = getFilteredGallery();
+  if (!items.length) return;
+  state.lightboxIndex = (index + items.length) % items.length;
+  const item = items[state.lightboxIndex];
+  const modal = document.getElementById('galleryLightbox');
+  const img = document.getElementById('lightboxImg');
+  const cap = document.getElementById('lightboxCaption');
+  if (img) img.src = item.url;
+  if (cap) cap.textContent = `${state.lightboxIndex + 1} / ${items.length} · ${item.caption}`;
+  if (modal) {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+}
+
+function closeGalleryLightbox() {
+  const modal = document.getElementById('galleryLightbox');
+  if (modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
 }
 
 function initFaqAccordion() {
@@ -1566,3 +1726,340 @@ function initFloatingWhatsApp() {
     }
   });
 }
+
+// ==========================================================================
+// 9. NUEVAS FUNCIONALIDADES COMERCIALES: BUSCADOR, COMPARADOR, 4 PASOS,
+//    CARRITO DE COMPRAS, CUENTA, BLOG Y NEWSLETTER
+// ==========================================================================
+const BLOG_ARTICLES = {
+  'aguas-termales': {
+    title: 'Aguas Termales de Club Duchi: Certificación Científica en La Calera',
+    html: `
+      <p style="margin-bottom: 14px;">Ubicadas en el <strong>Kilómetro 9 Vía Bogotá – La Calera</strong>, dentro de un complejo campestre de <strong>5.000 m²</strong> junto al Río Teusacá, las aguas termales de Club Duchi cuentan con certificación científica.</p>
+      <p style="margin-bottom: 14px;">A diferencia de otras fuentes termales con olor fuerte, nuestras aguas son <strong>alcalinas y naturalmente carbonatadas</strong>, ricas en <strong>calcio y magnesio</strong>, y <strong>libres de azufre y hierro</strong>, lo que permite disfrutar sesiones prolongadas de relajación bajo nuestra pirámide energética.</p>
+      <p>Contamos con tres temperaturas complementarias: <strong>Piscina Termal de 40°C</strong>, <strong>Piscina Termal de 38°C</strong> y <strong>Piscina Mineromedicinal de 34°C</strong> para realizar contraste térmico saludable.</p>
+    `
+  },
+  'contraste-termico': {
+    title: 'Cómo Aprovechar el Contraste Térmico (40°C, 38°C y 34°C)',
+    html: `
+      <p style="margin-bottom: 14px;">El recorrido de hidroterapia en Club Duchi está diseñado para alternar las piscinas alimentadas por manantiales termales con la piscina mineromedicinal (34°C) para regular la temperatura corporal.</p>
+      <p style="margin-bottom: 14px;">En nuestros planes de Spa (sábados y domingos), este circuito se complementa con autoexfoliación en sales marinas, baño turco de eucalipto, sauna herbal, jacuzzi romano y masajes relajantes (de 25 o 50 minutos con piedras volcánicas o aceite esencial de chocolate).</p>
+      <p><strong>Recomendación oficial:</strong> Hidratarse constantemente, usar gorro de baño obligatorio y reservar con al menos 48 horas de anticipación.</p>
+    `
+  },
+  'guia-escapada': {
+    title: 'Qué Llevar y Cómo Preparar tu Escapada en Pareja o Familia',
+    html: `
+      <p style="margin-bottom: 14px;"><strong>Qué traer:</strong> Vestido de baño (preferiblemente de dos piezas para facilitar masajes), gorro de baño, toalla, bata y sandalias antideslizantes. También puedes alquilar toalla ($10.000) o bata ($15.000), o comprar gorro ($2.500) y sandalias ($20.000) en recepción.</p>
+      <p style="margin-bottom: 14px;"><strong>Horarios de hospedaje:</strong> En nuestros planes de Habitación &amp; Spa ($850.000) y Glamping Piramidal &amp; Spa ($800.000), el ingreso es a las 3:30 p. m. y la salida a las 12:00 m. (20 horas).</p>
+      <p><strong>Normas de ingreso:</strong> Presentar documento físico en recepción. Ingreso habilitado para niños mayores de 4 años y adultos menores de 70 años. No se permite el ingreso de alimentos o bebidas externas.</p>
+    `
+  }
+};
+
+function setDetailBookingStep(stepNum) {
+  document.querySelectorAll('.booking-step-tab').forEach((t) => {
+    t.classList.toggle('is-active', String(t.dataset.bookingStep) === String(stepNum));
+  });
+  document.querySelectorAll('.booking-step-panel').forEach((p) => {
+    p.classList.toggle('is-active', String(p.dataset.stepPanel) === String(stepNum));
+  });
+  recalcDetailSubtotal();
+}
+
+function getSelectedExtras() {
+  const extras = [];
+  document.querySelectorAll('.booking-extra-chk:checked').forEach((chk) => {
+    extras.push({
+      name: chk.dataset.extraName,
+      price: parseInt(chk.dataset.extraPrice, 10) || 0
+    });
+  });
+  return extras;
+}
+
+function recalcDetailSubtotal() {
+  if (!state.activePlan) return;
+  const base = parseCop(state.activePlan.priceFormatted);
+  const extras = getSelectedExtras();
+  const extrasSum = extras.reduce((acc, e) => acc + e.price, 0);
+  const total = base + extrasSum;
+
+  const totalEl = document.getElementById('detailTotalComputed');
+  if (totalEl) totalEl.textContent = `${formatCop(total)} COP`;
+
+  // Update WhatsApp link with full 4-step details
+  const waBtn = document.getElementById('detailWhatsAppBtn');
+  if (waBtn) {
+    const totalGuests = state.adults + state.children;
+    const dateStr = state.checkInDate ? formatShortDate(state.checkInDate) : 'Próxima fecha disponible';
+    const timeSlot = document.getElementById('detailTimeSlot')?.value || 'Por definir';
+    const custName = document.getElementById('bookingName')?.value?.trim() || '';
+    const extrasTxt = extras.length ? ` | Extras: ${extras.map((e) => e.name).join(', ')}` : '';
+    const nameTxt = custName ? ` | Titular: ${custName}` : '';
+    const msg = `¡Hola Club Duchi! Quiero reservar *${state.activePlan.name}* (${formatCop(total)} COP) para *${totalGuests} personas* el *${dateStr}* (${timeSlot})${extrasTxt}${nameTxt}. Confirmo conocimiento de políticas de 48h.`;
+    waBtn.href = `https://api.whatsapp.com/send?phone=573152407088&text=${encodeURIComponent(msg)}`;
+  }
+}
+
+function renderCartDrawer() {
+  const body = document.getElementById('cartItemsBody');
+  const totalLabel = document.getElementById('cartTotalLabel');
+  const waBtn = document.getElementById('cartCheckoutWaBtn');
+  if (!body) return;
+
+  if (state.cart.length === 0) {
+    body.innerHTML = `<p style="font-size: 13.5px; color: var(--muted); text-align: center; padding: 36px 10px;">
+      Tu carrito está vacío. Abre cualquier plan de Club Duchi y haz clic en <strong>Agregar al Carrito</strong>.
+    </p>`;
+    if (totalLabel) totalLabel.textContent = '$0 COP';
+    updateUtilityCounters();
+    return;
+  }
+
+  let grandTotal = 0;
+  body.innerHTML = state.cart
+    .map((item, idx) => {
+      grandTotal += item.total;
+      const exStr = item.extras.length ? `Extras: ${item.extras.map((e) => e.name).join(', ')}` : 'Sin extras adicionales';
+      return `
+        <div class="cart-item-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px;">
+            <strong style="font-size: 14px; color: var(--ink);">${item.planName}</strong>
+            <button type="button" class="clickable" data-remove-cart="${idx}" style="font-size: 12px; color: #b93844; font-weight: 700;">Quitar</button>
+          </div>
+          <div style="font-size: 12px; color: var(--muted); margin: 4px 0;">
+            ${item.dateStr} · ${item.timeSlot} · ${item.guests} visitantes
+          </div>
+          <div style="font-size: 11.5px; color: var(--light-muted); margin-bottom: 6px;">${exStr}</div>
+          <div style="font-weight: 800; color: var(--forest-deep); font-size: 14px;">${formatCop(item.total)} COP</div>
+        </div>
+      `;
+    })
+    .join('');
+
+  body.querySelectorAll('[data-remove-cart]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cart.splice(parseInt(btn.dataset.removeCart, 10), 1);
+      renderCartDrawer();
+    });
+  });
+
+  if (totalLabel) totalLabel.textContent = `${formatCop(grandTotal)} COP`;
+  if (waBtn) {
+    const summary = state.cart
+      .map((i, n) => `${n + 1}) ${i.planName} (${i.dateStr}, ${i.guests} pers.) = ${formatCop(i.total)}`)
+      .join(' | ');
+    waBtn.href = `https://api.whatsapp.com/send?phone=573152407088&text=${encodeURIComponent(
+      `¡Hola Club Duchi! Quiero confirmar mi carrito de reservas: ${summary}. Total estimado: ${formatCop(grandTotal)} COP.`
+    )}`;
+  }
+  updateUtilityCounters();
+}
+
+function renderCompareModal() {
+  const wrap = document.getElementById('compareTableWrap');
+  if (!wrap) return;
+
+  const plans = state.compareIds.map((id) => DUCHI_PLANS.find((p) => p.id === id)).filter(Boolean);
+  if (plans.length === 0) {
+    wrap.innerHTML = `<p style="font-size: 14px; color: var(--muted); padding: 20px 0;">
+      Aún no has seleccionado planes para comparar. Pulsa el botón <strong>+ Comparar</strong> en hasta 3 tarjetas del catálogo.
+    </p>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <div style="overflow-x: auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            ${plans.map((p) => `<th>${p.name}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tarifa Oficial</strong></td>
+            ${plans.map((p) => `<td><strong>${p.priceFormatted}</strong> ${p.priceUnit}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Categoría</strong></td>
+            ${plans.map((p) => `<td>${p.categoryLabel}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Duración</strong></td>
+            ${plans.map((p) => `<td>${p.duration}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Disponibilidad</strong></td>
+            ${plans.map((p) => `<td>${p.schedule}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Incluidos Clave</strong></td>
+            ${plans
+              .map(
+                (p) =>
+                  `<td><ul style="padding-left: 16px; line-height: 1.55;">${p.inclusions
+                    .slice(0, 4)
+                    .map((i) => `<li>${i}</li>`)
+                    .join('')}</ul></td>`
+              )
+              .join('')}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Buscador de texto, rango de precio y favoritos
+  document.getElementById('catalogSearchInput')?.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    renderPlansGrid();
+  });
+
+  document.getElementById('catalogPriceFilter')?.addEventListener('change', (e) => {
+    state.priceRange = e.target.value;
+    renderPlansGrid();
+  });
+
+  const favBtn = document.getElementById('catalogFavBtn');
+  favBtn?.addEventListener('click', () => {
+    state.onlyFavorites = !state.onlyFavorites;
+    favBtn.classList.toggle('is-active', state.onlyFavorites);
+    renderPlansGrid();
+  });
+
+  // Comparador Modal
+  const cmpModal = document.getElementById('compareModal');
+  document.getElementById('openCompareBtn')?.addEventListener('click', () => {
+    renderCompareModal();
+    cmpModal?.classList.add('is-open');
+    cmpModal?.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('closeCompareModal')?.addEventListener('click', () => {
+    cmpModal?.classList.remove('is-open');
+    cmpModal?.setAttribute('aria-hidden', 'true');
+  });
+
+  // Carrito Drawer
+  const cartDrawer = document.getElementById('cartDrawer');
+  document.getElementById('openCartBtn')?.addEventListener('click', () => {
+    renderCartDrawer();
+    cartDrawer?.classList.add('is-open');
+    cartDrawer?.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('closeCartBtn')?.addEventListener('click', () => {
+    cartDrawer?.classList.remove('is-open');
+    cartDrawer?.setAttribute('aria-hidden', 'true');
+  });
+
+  // 4-Step Booking Tabs & Next Buttons inside Detail Overlay
+  document.querySelectorAll('.booking-step-tab').forEach((tab) => {
+    tab.addEventListener('click', () => setDetailBookingStep(tab.dataset.bookingStep));
+  });
+  document.querySelectorAll('[data-next-step]').forEach((btn) => {
+    btn.addEventListener('click', () => setDetailBookingStep(btn.dataset.nextStep));
+  });
+  document.querySelectorAll('.booking-extra-chk').forEach((chk) => {
+    chk.addEventListener('change', recalcDetailSubtotal);
+  });
+  document.getElementById('detailTimeSlot')?.addEventListener('change', recalcDetailSubtotal);
+  document.getElementById('bookingName')?.addEventListener('input', recalcDetailSubtotal);
+
+  // Add to Cart from Step 4
+  document.getElementById('detailAddToCartBtn')?.addEventListener('click', () => {
+    if (!state.activePlan) return;
+    const extras = getSelectedExtras();
+    const base = parseCop(state.activePlan.priceFormatted);
+    const total = base + extras.reduce((a, e) => a + e.price, 0);
+    state.cart.push({
+      planId: state.activePlan.id,
+      planName: state.activePlan.name,
+      dateStr: state.checkInDate ? formatShortDate(state.checkInDate) : '22 Dic 2026',
+      timeSlot: document.getElementById('detailTimeSlot')?.value || '9:00 a. m. – 12:00 m.',
+      guests: state.adults + state.children,
+      extras,
+      total
+    });
+    renderCartDrawer();
+    cartDrawer?.classList.add('is-open');
+    cartDrawer?.setAttribute('aria-hidden', 'false');
+  });
+
+  // Galería Filtros + Lightbox Controls
+  document.querySelectorAll('[data-gallery-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeGalleryFilter = btn.dataset.galleryFilter;
+      document.querySelectorAll('[data-gallery-filter]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderGallery();
+    });
+  });
+  document.getElementById('lightboxPrev')?.addEventListener('click', () => openGalleryLightbox(state.lightboxIndex - 1));
+  document.getElementById('lightboxNext')?.addEventListener('click', () => openGalleryLightbox(state.lightboxIndex + 1));
+  document.getElementById('lightboxClose')?.addEventListener('click', closeGalleryLightbox);
+  document.getElementById('galleryLightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'galleryLightbox') closeGalleryLightbox();
+  });
+
+  // Cuenta de Clientes Recurrentes Modal
+  const accModal = document.getElementById('accountModal');
+  document.getElementById('openAccountBtn')?.addEventListener('click', () => {
+    accModal?.classList.add('is-open');
+    accModal?.setAttribute('aria-hidden', 'false');
+  });
+  document.getElementById('closeAccountModal')?.addEventListener('click', () => {
+    accModal?.classList.remove('is-open');
+    accModal?.setAttribute('aria-hidden', 'true');
+  });
+  document.getElementById('accountForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('accName')?.value?.trim() || 'Cliente';
+    const fb = document.getElementById('accountFeedback');
+    if (fb) fb.textContent = `✓ Bienvenido(a), ${name}. Tu perfil demo de cliente recurrente está activo.`;
+  });
+
+  // Blog Modal
+  const blogModal = document.getElementById('blogModal');
+  document.querySelectorAll('[data-blog-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const art = BLOG_ARTICLES[btn.dataset.blogOpen];
+      if (!art) return;
+      document.getElementById('blogModalTitle').textContent = art.title;
+      document.getElementById('blogModalBody').innerHTML = art.html;
+      blogModal?.classList.add('is-open');
+      blogModal?.setAttribute('aria-hidden', 'false');
+    });
+  });
+  document.getElementById('closeBlogModal')?.addEventListener('click', () => {
+    blogModal?.classList.remove('is-open');
+    blogModal?.setAttribute('aria-hidden', 'true');
+  });
+
+  // Newsletter Form
+  document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('newsletterEmail');
+    if (input) {
+      input.value = '';
+      input.placeholder = '✓ ¡Gracias! Te hemos registrado para promociones de Club Duchi.';
+    }
+  });
+
+  // Escape key closes open modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeGalleryLightbox();
+      cmpModal?.classList.remove('is-open');
+      accModal?.classList.remove('is-open');
+      blogModal?.classList.remove('is-open');
+      cartDrawer?.classList.remove('is-open');
+    }
+  });
+
+  updateUtilityCounters();
+});
