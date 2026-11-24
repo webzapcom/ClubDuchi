@@ -1626,16 +1626,7 @@ function populateDetailContent(plan) {
 }
 
 function updateDetailWhatsAppLink() {
-  const waBtn = document.getElementById('detailWhatsAppBtn');
-  if (!waBtn || !state.activePlan) return;
-
-  const plan = state.activePlan;
-  const totalGuests = state.adults + state.children;
-  const dateStr = state.checkInDate ? formatShortDate(state.checkInDate) : 'Próxima fecha disponible';
-  const advisorPhone = plan.category === 'eventos' ? '573185135813' : '573152407088';
-
-  const msg = `¡Hola Club Duchi! Quiero reservar el plan *${plan.name}* (${plan.priceFormatted} ${plan.priceUnit}) para *${totalGuests} personas* en la fecha estimada *${dateStr}*. ¿Me ayudan con disponibilidad y enlace de pago?`;
-  waBtn.href = `https://api.whatsapp.com/send?phone=${advisorPhone}&text=${encodeURIComponent(msg)}`;
+  // En modo portafolio WebZap, los botones de WhatsApp abren el modal informativo #webzapDemoModal
 }
 
 function closeDetailPage() {
@@ -1710,20 +1701,34 @@ function initFaqAccordion() {
   });
 }
 
-function initFloatingWhatsApp() {
-  const toggleBtn = document.getElementById('waFloatToggle');
-  const card = document.getElementById('waConciergeCard');
-  if (!toggleBtn || !card) return;
+function openWebzapDemoModal() {
+  const modal = document.getElementById('webzapDemoModal');
+  if (modal) {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+}
 
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    card.classList.toggle('is-open');
+function closeWebzapDemoModal() {
+  const modal = document.getElementById('webzapDemoModal');
+  if (modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function initFloatingWhatsApp() {
+  document.querySelectorAll('[data-demo-wa]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openWebzapDemoModal();
+    });
   });
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.wa-floating-wrap')) {
-      card.classList.remove('is-open');
-    }
+  document.getElementById('closeWebzapDemoModal')?.addEventListener('click', closeWebzapDemoModal);
+  document.getElementById('webzapDemoModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'webzapDemoModal') closeWebzapDemoModal();
   });
 }
 
@@ -1788,19 +1793,6 @@ function recalcDetailSubtotal() {
 
   const totalEl = document.getElementById('detailTotalComputed');
   if (totalEl) totalEl.textContent = `${formatCop(total)} COP`;
-
-  // Update WhatsApp link with full 4-step details
-  const waBtn = document.getElementById('detailWhatsAppBtn');
-  if (waBtn) {
-    const totalGuests = state.adults + state.children;
-    const dateStr = state.checkInDate ? formatShortDate(state.checkInDate) : 'Próxima fecha disponible';
-    const timeSlot = document.getElementById('detailTimeSlot')?.value || 'Por definir';
-    const custName = document.getElementById('bookingName')?.value?.trim() || '';
-    const extrasTxt = extras.length ? ` | Extras: ${extras.map((e) => e.name).join(', ')}` : '';
-    const nameTxt = custName ? ` | Titular: ${custName}` : '';
-    const msg = `¡Hola Club Duchi! Quiero reservar *${state.activePlan.name}* (${formatCop(total)} COP) para *${totalGuests} personas* el *${dateStr}* (${timeSlot})${extrasTxt}${nameTxt}. Confirmo conocimiento de políticas de 48h.`;
-    waBtn.href = `https://api.whatsapp.com/send?phone=573152407088&text=${encodeURIComponent(msg)}`;
-  }
 }
 
 function renderCartDrawer() {
@@ -1847,14 +1839,6 @@ function renderCartDrawer() {
   });
 
   if (totalLabel) totalLabel.textContent = `${formatCop(grandTotal)} COP`;
-  if (waBtn) {
-    const summary = state.cart
-      .map((i, n) => `${n + 1}) ${i.planName} (${i.dateStr}, ${i.guests} pers.) = ${formatCop(i.total)}`)
-      .join(' | ');
-    waBtn.href = `https://api.whatsapp.com/send?phone=573152407088&text=${encodeURIComponent(
-      `¡Hola Club Duchi! Quiero confirmar mi carrito de reservas: ${summary}. Total estimado: ${formatCop(grandTotal)} COP.`
-    )}`;
-  }
   updateUtilityCounters();
 }
 
@@ -2054,6 +2038,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeGalleryLightbox();
+      closeWebzapDemoModal();
       cmpModal?.classList.remove('is-open');
       accModal?.classList.remove('is-open');
       blogModal?.classList.remove('is-open');
