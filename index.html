@@ -8,11 +8,11 @@
     name="description"
     content="Un paraíso de bienestar, aguas termales certificadas (40°C, 38°C y 34°C), spa, glamping piramidal, habitaciones y gastronomía gourmet a solo 30 minutos de Bogotá en el Km 9 Vía La Calera."
   />
-  <!-- Google Fonts: Urbanist (300..800) & Gilda Display -->
+  <!-- Google Fonts: Cormorant Garamond (Editorial Luxury Serif), Gilda Display & Urbanist -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <!-- Main Stylesheet -->
@@ -47,6 +47,11 @@
     </a>
   </div>
 
+  <!-- Línea editorial de progreso de scroll (Pure GPU scaleX) -->
+  <div class="editorial-scroll-track" aria-hidden="true">
+    <div id="editorialScrollFill" class="editorial-scroll-fill"></div>
+  </div>
+
   <!-- Capa sutil de marca de agua diagonal WebZap -->
   <div class="wz-watermark-layer" aria-hidden="true"></div>
 
@@ -58,7 +63,7 @@
     <div class="nav-left">
       <a href="#heroSection" id="navHomeLogo" class="nav-logo clickable" title="Volver al inicio - Club Duchi">
         <img
-          src="https://clubduchi.com/wp-content/uploads/2022/08/Logo-blanco-ClubDuchi-1.png"
+          src="assets/logo-club-duchi.png"
           alt="Club Duchi Termales & Spa"
           class="nav-logo-img"
         />
@@ -137,6 +142,11 @@
 
   <!-- 4. CINEMATIC THREE-SLIDE HERO -->
   <section id="heroSection" class="hero" aria-label="Portada Club Duchi">
+    <!-- Coordenadas editoriales Awwwards -->
+    <div class="hero-editorial-meta">
+      <span>04°40'39"N · 73°59'38"W · Km 9 Vía La Calera · 40°C / 38°C / 34°C</span>
+    </div>
+
     <!-- 4.1 Three Stacked Full-Bleed Slides (Sharpest Full-Frame Real Club Duchi Photos) -->
     <div id="heroSlides" class="hero-slides">
       <!-- Slide 1: Vista Aérea Complejo & Pirámide Energética (Alta Resolución) -->
@@ -396,7 +406,7 @@
     <div class="section-header">
       <div>
         <span class="section-eyebrow">Catálogo Real Oficial · Precios en COP</span>
-        <h2 class="section-heading">Planes Termales, Spa y Hospedaje</h2>
+        <h2 class="section-heading">Planes Termales, <em>Spa</em> y Hospedaje</h2>
       </div>
       <div class="section-actions">
         <div class="filter-tabs" role="tablist">
@@ -458,12 +468,12 @@
        ADDITIONAL COMPLETE SECTIONS FROM CLUBDUCHI.COM (100% REAL CONTENT)
        ======================================================================== -->
 
-  <!-- SECTION A: ¿POR QUÉ ELEGIRNOS? & LAS 3 PISCINAS TERMALES CERTIFICADAS -->
-  <section id="termalesSection" class="duchi-section duchi-section--stone">
+  <!-- SECTION A: SANTUARIO TERMAL OSCURO & LAS 3 PISCINAS CERTIFICADAS -->
+  <section id="termalesSection" class="duchi-section duchi-section--dark">
     <div class="thermal-split">
       <div>
         <span class="section-eyebrow">5.000 m² junto al Río Teusacá · Km 9 Vía La Calera</span>
-        <h2 class="section-heading">Un Paraíso de Bienestar y Termales a solo 30 Minutos de Bogotá</h2>
+        <h2 class="section-heading">Un Santuario de <em>Bienestar</em> y Termales a 30 Minutos de Bogotá</h2>
         <p class="thermal-lead">
           Club Duchi es un hotel spa campestre ubicado en el kilómetro 9 de la vía Bogotá–La Calera (saliendo por la Calle 82 o Carrera 7ma). Nuestras aguas termales cuentan con certificación científica y brotan bajo una pirámide energética rodeada de bosque andino.
         </p>
@@ -1019,7 +1029,7 @@
     <div class="footer-grid">
       <div>
         <img
-          src="https://clubduchi.com/wp-content/uploads/2022/08/Logo-blanco-ClubDuchi-1.png"
+          src="assets/logo-club-duchi.png"
           alt="Logo Club Duchi"
           style="height: 46px; margin-bottom: 16px;"
         />
@@ -1092,6 +1102,8 @@
         </ul>
       </div>
     </div>
+
+    <div class="footer-wordmark" aria-hidden="true">CLUB DUCHI</div>
 
     <div class="footer-bottom">
       <span>© 2026 Club Duchi · Grupo Empresarial Dhuchi S. A. S. Todos los derechos reservados.</span>
@@ -1178,24 +1190,24 @@
               <button type="button" class="booking-step-tab clickable" data-booking-step="4">4. Pago</button>
             </div>
 
-            <!-- PASO 1: Extras Reales de Recepción -->
+            <!-- PASO 1: Extras Reales Oficiales de Club Duchi -->
             <div class="booking-step-panel is-active" data-step-panel="1">
               <div class="extras-list">
                 <div class="extra-option">
-                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Alquiler de Toalla" data-extra-price="10000" /> Alquiler de Toalla</label>
-                  <strong>+$10.000</strong>
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Adicional menú premium, parrillada o sushi" data-extra-price="60000" /> Menú premium, parrillada o sushi</label>
+                  <strong>+$60.000</strong>
+                </div>
+                <div class="extra-option">
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Decoración con mensaje impreso" data-extra-price="60000" /> Decoración con mensaje impreso</label>
+                  <strong>+$60.000</strong>
                 </div>
                 <div class="extra-option">
                   <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Alquiler de Bata de Spa" data-extra-price="15000" /> Alquiler de Bata de Spa</label>
                   <strong>+$15.000</strong>
                 </div>
                 <div class="extra-option">
-                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Compra de Gorro de Baño" data-extra-price="2500" /> Gorro de Baño (Obligatorio)</label>
-                  <strong>+$2.500</strong>
-                </div>
-                <div class="extra-option">
-                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Sandalias Antideslizantes" data-extra-price="20000" /> Sandalias Antideslizantes</label>
-                  <strong>+$20.000</strong>
+                  <label><input type="checkbox" class="booking-extra-chk" data-extra-name="Alquiler de Toalla" data-extra-price="10000" /> Alquiler de Toalla</label>
+                  <strong>+$10.000</strong>
                 </div>
               </div>
               <button type="button" class="book-wa-pill clickable" style="width: 100%;" data-next-step="2">Continuar a Fecha y Hora →</button>

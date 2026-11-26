@@ -626,37 +626,58 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================================================
-// 2. CUSTOM CURSOR (rAF-throttled + Pure GPU scale — Zero Chrome Layout Thrash)
+// 2. CUSTOM CURSOR (Spring-Interpolated Lerp + Auto-Sleep at 0% Idle CPU)
 // ==========================================================================
 function initCustomCursor() {
   const cursor = document.getElementById('customCursor');
   if (!cursor) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let mouseX = -100;
-  let mouseY = -100;
+  let targetX = -100;
+  let targetY = -100;
+  let curX = -100;
+  let curY = -100;
+  let curScale = 1;
   let isHover = false;
   let isPressed = false;
-  let cursorTicking = false;
+  let rafId = null;
 
-  function renderCursor() {
-    cursorTicking = false;
-    const scale = isPressed ? 1.65 : isHover ? 1.42 : 1;
-    cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) scale(${scale})`;
+  function tickCursor() {
+    const targetScale = isPressed ? 1.62 : isHover ? 1.42 : 1;
+    curX += (targetX - curX) * 0.24;
+    curY += (targetY - curY) * 0.24;
+    curScale += (targetScale - curScale) * 0.22;
+
+    cursor.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${curScale.toFixed(3)})`;
+
+    const settled =
+      Math.abs(targetX - curX) < 0.15 &&
+      Math.abs(targetY - curY) < 0.15 &&
+      Math.abs(targetScale - curScale) < 0.005;
+
+    if (!settled) {
+      rafId = requestAnimationFrame(tickCursor);
+    } else {
+      rafId = null;
+    }
   }
 
-  function scheduleCursor() {
-    if (!cursorTicking) {
-      cursorTicking = true;
-      requestAnimationFrame(renderCursor);
+  function wakeCursor() {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(tickCursor);
     }
   }
 
   window.addEventListener(
     'mousemove',
     (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      scheduleCursor();
+      if (curX < -50) {
+        curX = e.clientX;
+        curY = e.clientY;
+      }
+      targetX = e.clientX;
+      targetY = e.clientY;
+      wakeCursor();
     },
     { passive: true }
   );
@@ -664,13 +685,13 @@ function initCustomCursor() {
   window.addEventListener('mousedown', () => {
     isPressed = true;
     cursor.classList.add('is-pressed');
-    scheduleCursor();
+    wakeCursor();
   });
 
   window.addEventListener('mouseup', () => {
     isPressed = false;
     cursor.classList.remove('is-pressed');
-    scheduleCursor();
+    wakeCursor();
   });
 
   document.addEventListener('mouseover', (e) => {
@@ -682,7 +703,7 @@ function initCustomCursor() {
     if (clickable !== isHover) {
       isHover = clickable;
       cursor.classList.toggle('is-hover', isHover);
-      scheduleCursor();
+      wakeCursor();
     }
   });
 }
@@ -961,11 +982,43 @@ function initScrollChoreography() {
   }
 
   let scrollTicking = false;
+  const scrollFill = document.getElementById('editorialScrollFill');
+
+  // Awwwards staggered editorial reveals (50ms stagger, composite-only)
+  const revealTargets = document.querySelectorAll(
+    '.pillar-card, .temp-card, .feature-box, .corp-card, .policy-highlight-card, .blog-card'
+  );
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal-on-scroll');
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    });
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealTargets.forEach((el) => revObs.observe(el));
+  }
 
   function applyScrollFrame() {
     scrollTicking = false;
     const sy = window.scrollY;
     const vh = window.innerHeight || 800;
+
+    // Update GPU scroll progress hairline
+    if (scrollFill) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const ratio = Math.min(1, Math.max(0, sy / maxScroll));
+      scrollFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
     if (sy > vh * 1.25) return;
 
     if (slideStack) {
